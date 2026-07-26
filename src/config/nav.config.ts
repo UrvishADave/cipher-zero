@@ -49,6 +49,12 @@ export interface NavItem {
   labelKey?: string;
   /** Per-locale label/path overrides, keyed by locale code. */
   locales?: Record<string, NavItemOverride>;
+  /**
+   * Dropdown sub-items (one level deep). When present, the Header renders this
+   * item as a dropdown trigger (desktop: hover/focus panel; mobile: expandable
+   * accordion) listing these children instead of a plain link.
+   */
+  children?: NavItem[];
 }
 
 export interface LegalLink {
@@ -66,18 +72,78 @@ export interface ResolvedNavItem {
   label: string;
   href: string;
   external?: boolean;
+  children?: ResolvedNavItem[];
 }
 
 export const navItems: NavItem[] = [
-  { label: 'Services', href: '/services', order: 1, labelKey: 'nav.items.services' },
-  { label: 'About', href: '/about', order: 2, labelKey: 'nav.items.about' },
-  { label: 'Contact', href: '/contact', order: 3, labelKey: 'nav.items.contact' },
+  {
+    label: 'Who We Are',
+    href: '/who-we-are/approach',
+    order: 1,
+    labelKey: 'nav.items.whoWeAre',
+    children: [
+      { label: 'Approach', href: '/who-we-are/approach', order: 1, labelKey: 'nav.items.approach' },
+      { label: 'Leadership', href: '/who-we-are/leadership', order: 2, labelKey: 'nav.items.leadership' },
+      { label: 'Partners', href: '/who-we-are/partners', order: 3, labelKey: 'nav.items.partners' },
+    ],
+  },
+  {
+    label: 'What We Do',
+    href: '/what-we-do',
+    order: 2,
+    labelKey: 'nav.items.whatWeDo',
+    children: [
+      { label: 'Cybersecurity', href: '/what-we-do/cybersecurity', order: 1, labelKey: 'nav.items.cybersecurity' },
+      { label: 'Managed Services', href: '/what-we-do/managed-services', order: 2, labelKey: 'nav.items.managedServices' },
+      { label: 'Infrastructure and Networking', href: '/what-we-do/infrastructure-and-networking', order: 3, labelKey: 'nav.items.infrastructureNetworking' },
+      { label: 'Assessment Services', href: '/what-we-do/assessment-services', order: 4, labelKey: 'nav.items.assessmentServices' },
+      { label: 'Strategic Business Services', href: '/what-we-do/strategic-business-services', order: 5, labelKey: 'nav.items.strategicBusinessServices' },
+      { label: 'Cloud', href: '/what-we-do/cloud', order: 6, labelKey: 'nav.items.cloud' },
+      { label: '3rd Party ERP Support', href: '/what-we-do/erp-support', order: 7, labelKey: 'nav.items.erpSupport' },
+    ],
+  },
+  {
+    label: 'Who We Help',
+    href: '/who-we-help',
+    order: 3,
+    labelKey: 'nav.items.whoWeHelp',
+    children: [
+      { label: 'Healthcare', href: '/who-we-help/healthcare', order: 1, labelKey: 'nav.items.healthcare' },
+      { label: 'Long-Term Care', href: '/who-we-help/long-term-care', order: 2, labelKey: 'nav.items.longTermCare' },
+      { label: 'Manufacturing', href: '/who-we-help/manufacturing', order: 3, labelKey: 'nav.items.manufacturing' },
+      { label: 'Financial', href: '/who-we-help/financial', order: 4, labelKey: 'nav.items.financial' },
+      { label: 'Government', href: '/who-we-help/government', order: 5, labelKey: 'nav.items.government' },
+      { label: 'Education', href: '/who-we-help/education', order: 6, labelKey: 'nav.items.education' },
+      { label: 'Distribution', href: '/who-we-help/distribution', order: 7, labelKey: 'nav.items.distribution' },
+      { label: 'Legal', href: '/who-we-help/legal', order: 8, labelKey: 'nav.items.legal' },
+      { label: 'Technology', href: '/who-we-help/technology', order: 9, labelKey: 'nav.items.technology' },
+    ],
+  },
+  {
+    label: 'Resources',
+    href: '/resources',
+    order: 4,
+    labelKey: 'nav.items.resources',
+    children: [
+      { label: 'Knowledge Hub', href: '/resources/knowledge-hub', order: 1, labelKey: 'nav.items.knowledgeHub' },
+      { label: 'Blog', href: '/blog', order: 2, labelKey: 'nav.items.blog' },
+      { label: 'News', href: '/resources/news', order: 3, labelKey: 'nav.items.news' },
+      { label: 'Events', href: '/resources/events', order: 4, labelKey: 'nav.items.events' },
+      { label: 'Special Offers', href: '/resources/special-offers', order: 5, labelKey: 'nav.items.specialOffers' },
+      { label: 'Newsletters', href: '/resources/newsletters', order: 6, labelKey: 'nav.items.newsletters' },
+    ],
+  },
+  { label: 'Contact', href: '/contact', order: 5, labelKey: 'nav.items.contact' },
 ];
 
 export const footerNavItems: NavItem[] = [
-  { label: 'Services', href: '/services', order: 1, labelKey: 'nav.items.services' },
-  { label: 'About', href: '/about', order: 2, labelKey: 'nav.items.about' },
-  { label: 'Contact', href: '/contact', order: 3, labelKey: 'nav.items.contact' },
+  { label: 'Approach', href: '/who-we-are/approach', order: 1, labelKey: 'nav.items.approach' },
+  { label: 'Leadership', href: '/who-we-are/leadership', order: 2, labelKey: 'nav.items.leadership' },
+  { label: 'Partners', href: '/who-we-are/partners', order: 3, labelKey: 'nav.items.partners' },
+  { label: 'What We Do', href: '/what-we-do', order: 4, labelKey: 'nav.items.whatWeDo' },
+  { label: 'Who We Help', href: '/who-we-help', order: 5, labelKey: 'nav.items.whoWeHelp' },
+  { label: 'Resources', href: '/resources', order: 6, labelKey: 'nav.items.resources' },
+  { label: 'Contact', href: '/contact', order: 7, labelKey: 'nav.items.contact' },
 ];
 
 export const legalLinks: LegalLink[] = [];
@@ -108,7 +174,10 @@ export function resolveNavItem(item: NavItem | LegalLink, locale: Locale): Resol
   const rawHref = override?.href ?? item.href;
   const href =
     item.external || isExternalOrAnchorHref(rawHref) ? rawHref : localizedPath(rawHref, locale);
-  return { label, href, external: item.external };
+  const children = 'children' in item && item.children
+    ? item.children.map((child) => resolveNavItem(child, locale))
+    : undefined;
+  return { label, href, external: item.external, children };
 }
 
 /**

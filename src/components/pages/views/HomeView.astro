@@ -26,6 +26,7 @@ interface Props {
 }
 
 interface IconCard {
+  slug: string;
   icon: string;
   title: string;
   description: string;
@@ -80,8 +81,8 @@ const cta = tData<{ badge: string; heading: string; description: string; primary
   locale
 )!;
 
-const servicesUrl = localizedPath('/services', locale);
-const aboutUrl = localizedPath('/about', locale);
+const servicesUrl = localizedPath('/what-we-do', locale);
+const aboutUrl = localizedPath('/who-we-are/approach', locale);
 const contactUrl = localizedPath('/contact', locale);
 
 // About-teaser copy with the configured location woven in (mirrors the original
@@ -146,7 +147,7 @@ const basedInDisplay = `${city ?? 'Your City'}${regionSuffix ? `, ${regionSuffix
 
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {servicesSection.cards.map((card, i) => (
-          <Card hover href={servicesUrl} class="group flex flex-col" data-reveal data-reveal-delay={i || undefined}>
+          <Card hover href={localizedPath(`/what-we-do/${card.slug}`, locale)} class="group flex flex-col" data-reveal data-reveal-delay={i || undefined}>
             <div class="flex items-start gap-4 sm:flex-col sm:items-center sm:gap-3 sm:text-center lg:flex-row lg:items-start lg:gap-4 lg:text-left">
               <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500/20 to-brand-500/5 flex items-center justify-center text-brand-500 shrink-0">
                 <Icon name={card.icon} size="sm" />

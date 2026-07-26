@@ -39,6 +39,8 @@ import { isEnabled as i18nIsEnabled, getLocaleFromPath } from '@/i18n';
 export interface NavItem {
   label: string;
   href: string;
+  /** Dropdown sub-items. When present, renders as a dropdown (desktop) / accordion (mobile) trigger. */
+  children?: NavItem[];
 }
 
 export interface HeaderAction {
@@ -139,6 +141,7 @@ const isLandingPage = currentPath === '/';
 const defaultNav = getNavItems(locale).map((item) => ({
   label: item.label,
   href: item.href,
+  children: item.children,
 }));
 const navItems: NavItem[] = nav || [...extraNav, ...defaultNav];
 const logoHref = getLogoHref(locale);
@@ -178,6 +181,11 @@ function isActive(href: string): boolean {
   return currentPath === href || currentPath.startsWith(href + '/');
 }
 
+/** True if the item's own href is active, or any of its dropdown children is. */
+function isGroupActive(item: NavItem): boolean {
+  return isActive(item.href) || (item.children?.some((child) => isActive(child.href)) ?? false);
+}
+
 function getSocialIconData(url: string): { icon: string; label: string } {
   if (url.includes('github.com'))    return { icon: 'github',    label: 'GitHub' };
   if (url.includes('instagram.com')) return { icon: 'instagram', label: 'Instagram' };
@@ -190,10 +198,14 @@ function getSocialIconData(url: string): { icon: string; label: string } {
 
 function getNavIcon(href: string): string {
   if (href === '/' || href === '') return 'home';
-  if (href.startsWith('/blog'))     return 'pen-line';
-  if (href.startsWith('/projects')) return 'layers';
-  if (href.startsWith('/services')) return 'sparkles';
-  if (href.startsWith('/about'))    return 'user';
+  if (href.startsWith('/blog'))         return 'pen-line';
+  if (href.startsWith('/projects'))     return 'layers';
+  if (href.startsWith('/services'))     return 'sparkles';
+  if (href.startsWith('/about'))        return 'user';
+  if (href.startsWith('/who-we-are'))   return 'building-2';
+  if (href.startsWith('/what-we-do'))   return 'briefcase';
+  if (href.startsWith('/who-we-help'))  return 'users';
+  if (href.startsWith('/resources'))    return 'life-buoy';
   if (href.startsWith('/contact'))  return 'mail';
   if (href.startsWith('#'))         return 'hash';
   if (href.startsWith('http'))      return 'arrow-up-right';
@@ -249,26 +261,75 @@ const buttonId = `${menuId}-button`;
           </nav>
         ) : (
           <nav class="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
-            {navItems.map(({ label, href }) => (
-              <a
-                href={href.startsWith('#') && !isLandingPage ? `/${href}` : href}
-                class={cn(
-                  'nav-link relative rounded-md px-3 py-2 text-sm',
-                  'transition-all duration-(--transition-fast)',
-                  isFloating && 'hdr-invert-text',
-                  isFloating
-                    ? (isActive(href)
-                        ? 'hdr-nav-active font-semibold'
-                        : 'font-medium')
-                    : (isActive(href)
-                        ? 'nav-link-active font-semibold text-foreground bg-secondary'
-                        : 'nav-link-inactive font-medium text-foreground-muted hover:text-foreground hover:bg-secondary/70')
-                )}
-                aria-current={isActive(href) ? 'page' : undefined}
-              >
-                {label}
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const { label, href, children } = item;
+              const resolvedHref = href.startsWith('#') && !isLandingPage ? `/${href}` : href;
+              const active = children?.length ? isGroupActive(item) : isActive(href);
+
+              if (children?.length) {
+                return (
+                  <div class="nav-dropdown-wrapper relative">
+                    <button
+                      type="button"
+                      class={cn(
+                        'nav-link nav-dropdown-trigger relative flex items-center gap-1 rounded-md px-3 py-2 text-sm',
+                        'transition-all duration-(--transition-fast)',
+                        isFloating && 'hdr-invert-text',
+                        isFloating
+                          ? (active ? 'hdr-nav-active font-semibold' : 'font-medium')
+                          : (active
+                              ? 'nav-link-active font-semibold text-foreground bg-secondary'
+                              : 'nav-link-inactive font-medium text-foreground-muted hover:text-foreground hover:bg-secondary/70')
+                      )}
+                      aria-haspopup="menu"
+                      aria-expanded="false"
+                    >
+                      {label}
+                      <Icon name="chevron-down" size="xs" class="nav-dropdown-chevron transition-transform duration-(--transition-fast)" />
+                    </button>
+                    <div
+                      class="nav-dropdown-panel absolute left-0 top-full mt-2 z-50 hidden min-w-56 rounded-xl border border-border bg-background p-1.5 shadow-lg"
+                      role="menu"
+                    >
+                      {children.map((child) => (
+                        <a
+                          href={child.href}
+                          role="menuitem"
+                          class={cn(
+                            'nav-dropdown-row block rounded-lg px-3 py-2 text-sm transition-colors duration-(--transition-fast)',
+                            isActive(child.href)
+                              ? 'font-semibold text-foreground bg-secondary'
+                              : 'font-medium text-foreground-muted hover:text-foreground hover:bg-secondary/70'
+                          )}
+                          aria-current={isActive(child.href) ? 'page' : undefined}
+                        >
+                          {child.label}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                );
+              }
+
+              return (
+                <a
+                  href={resolvedHref}
+                  class={cn(
+                    'nav-link relative rounded-md px-3 py-2 text-sm',
+                    'transition-all duration-(--transition-fast)',
+                    isFloating && 'hdr-invert-text',
+                    isFloating
+                      ? (active ? 'hdr-nav-active font-semibold' : 'font-medium')
+                      : (active
+                          ? 'nav-link-active font-semibold text-foreground bg-secondary'
+                          : 'nav-link-inactive font-medium text-foreground-muted hover:text-foreground hover:bg-secondary/70')
+                  )}
+                  aria-current={active ? 'page' : undefined}
+                >
+                  {label}
+                </a>
+              );
+            })}
           </nav>
         ))
     }
@@ -445,9 +506,54 @@ const buttonId = `${menuId}-button`;
             <section class="mobile-menu-section">
               <p class="mobile-menu-label">Navigate</p>
               <ul class="space-y-0.5">
-                {navItems.map(({ label, href }, idx) => {
-                  const active = isActive(href);
+                {navItems.map((item, idx) => {
+                  const { label, href, children } = item;
                   const resolvedHref = href.startsWith('#') && !isLandingPage ? `/${href}` : href;
+
+                  if (children?.length) {
+                    const groupOpen = isGroupActive(item);
+                    return (
+                      <li>
+                        <details class="mobile-menu-stagger mobile-nav-accordion" style={`--stagger-index: ${idx}`} open={groupOpen}>
+                          <summary
+                            class={cn(
+                              'mobile-menu-row group flex cursor-pointer list-none items-center gap-3 rounded-xl px-3 py-3 text-base transition-colors',
+                              groupOpen ? 'mobile-menu-row-active' : 'mobile-menu-row-inactive'
+                            )}
+                          >
+                            <span class="mobile-menu-tile">
+                              <Icon name={getNavIcon(href)} size="sm" />
+                            </span>
+                            <span class="flex-1">{label}</span>
+                            <Icon name="chevron-down" size="sm" class="mobile-nav-accordion-chevron transition-transform duration-(--transition-fast)" />
+                          </summary>
+                          <ul class="mobile-nav-subitems space-y-0.5 py-1 pl-11">
+                            {children.map((child) => {
+                              const childActive = isActive(child.href);
+                              return (
+                                <li>
+                                  <a
+                                    href={child.href}
+                                    class={cn(
+                                      'flex items-center rounded-lg px-3 py-2.5 text-sm transition-colors',
+                                      childActive
+                                        ? 'font-semibold text-foreground bg-secondary'
+                                        : 'font-medium text-foreground-muted hover:text-foreground hover:bg-secondary/70'
+                                    )}
+                                    aria-current={childActive ? 'page' : undefined}
+                                  >
+                                    {child.label}
+                                  </a>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </details>
+                      </li>
+                    );
+                  }
+
+                  const active = isActive(href);
                   return (
                     <li>
                       <a
@@ -674,6 +780,73 @@ const buttonId = `${menuId}-button`;
   initMobileMenu();
   document.addEventListener('astro:page-load', initMobileMenu);
   document.addEventListener('astro:after-swap', initMobileMenu);
+</script>
+
+<script>
+  // Desktop nav dropdowns (Who We Are / What We Do / Who We Help / Resources).
+  // Click-to-toggle, one open at a time, closes on outside click / Escape /
+  // Tab-away. Mirrors the ThemeModeDropdown interaction pattern.
+  function closeAllNavDropdowns(): void {
+    document.querySelectorAll<HTMLElement>('.nav-dropdown-panel').forEach((panel) => {
+      panel.classList.add('hidden');
+    });
+    document.querySelectorAll<HTMLButtonElement>('.nav-dropdown-trigger').forEach((trigger) => {
+      trigger.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function initNavDropdowns(): void {
+    const wrappers = document.querySelectorAll<HTMLElement>('.nav-dropdown-wrapper');
+    if (!wrappers.length) return;
+
+    wrappers.forEach((wrapper) => {
+      if (wrapper.dataset.navDropdownInit) return;
+      wrapper.dataset.navDropdownInit = 'true';
+
+      const trigger = wrapper.querySelector<HTMLButtonElement>('.nav-dropdown-trigger');
+      const panel = wrapper.querySelector<HTMLElement>('.nav-dropdown-panel');
+      if (!trigger || !panel) return;
+
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = panel.classList.contains('hidden');
+        closeAllNavDropdowns();
+        if (willOpen) {
+          panel.classList.remove('hidden');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    if (!(window as unknown as { __navDropdownGlobalInit?: boolean }).__navDropdownGlobalInit) {
+      (window as unknown as { __navDropdownGlobalInit?: boolean }).__navDropdownGlobalInit = true;
+
+      document.addEventListener('click', (e) => {
+        const open = document.querySelector<HTMLElement>('.nav-dropdown-panel:not(.hidden)');
+        if (!open) return;
+        const wrapper = open.closest('.nav-dropdown-wrapper');
+        if (wrapper && !wrapper.contains(e.target as Node)) closeAllNavDropdowns();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllNavDropdowns();
+      });
+
+      document.addEventListener(
+        'focusin',
+        (e) => {
+          const open = document.querySelector<HTMLElement>('.nav-dropdown-panel:not(.hidden)');
+          if (!open) return;
+          const wrapper = open.closest('.nav-dropdown-wrapper');
+          if (wrapper && !wrapper.contains(e.target as Node)) closeAllNavDropdowns();
+        }
+      );
+    }
+  }
+
+  initNavDropdowns();
+  document.addEventListener('astro:page-load', initNavDropdowns);
+  document.addEventListener('astro:after-swap', initNavDropdowns);
 </script>
 
 <script>
@@ -1172,6 +1345,37 @@ const buttonId = `${menuId}-button`;
   }
   .mobile-menu-row-active .mobile-menu-chevron {
     opacity: 0.9;
+  }
+
+  /* Desktop nav dropdown (Who We Are / What We Do / etc.) */
+  .nav-dropdown-trigger[aria-expanded='true'] .nav-dropdown-chevron {
+    transform: rotate(180deg);
+  }
+  .nav-dropdown-panel {
+    animation: navDropdownIn 160ms ease-out;
+  }
+  @keyframes navDropdownIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-dropdown-panel { animation: none; }
+  }
+
+  /* Mobile nav accordion (details/summary) — hide the native marker, rotate
+     our own chevron instead. */
+  .mobile-nav-accordion > summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mobile-nav-accordion > summary::-webkit-details-marker {
+    display: none;
+  }
+  .mobile-nav-accordion[open] > summary .mobile-nav-accordion-chevron {
+    transform: rotate(180deg);
+  }
+  .mobile-nav-subitems {
+    border-left: 1px solid color-mix(in oklch, var(--color-border) 60%, transparent);
+    margin-left: 1.375rem;
   }
 
   .mobile-menu-cta-wrap {

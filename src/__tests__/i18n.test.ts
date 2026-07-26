@@ -42,10 +42,10 @@ describe('i18n t() helper', () => {
 
 describe('i18n tData() helper', () => {
   it('returns a structured (array) value by dotted key', () => {
-    const facts = tData<{ icon: string; title: string }[]>('pages.about.intro.facts', 'en');
+    const facts = tData<{ icon: string; title: string }[]>('pages.approach.intro.facts', 'en');
     expect(Array.isArray(facts)).toBe(true);
     expect(facts?.length).toBe(6);
-    expect(facts?.[0]?.title).toBe('Astro 7');
+    expect(facts?.[0]?.title).toBe('Sudbury, Ontario');
   });
 
   it('returns the Dutch structured value when locale is nl', () => {
@@ -55,7 +55,7 @@ describe('i18n tData() helper', () => {
 
   it('falls back to the default-locale value when the locale has no entry', () => {
     // 'de' has no dictionary loaded yet — should fall back to the English data
-    const cards = tData<unknown[]>('pages.about.faq.cards', 'de');
+    const cards = tData<unknown[]>('pages.resources.knowledgeHub.faq.cards', 'de');
     expect(Array.isArray(cards)).toBe(true);
     expect(cards?.length).toBe(2);
   });

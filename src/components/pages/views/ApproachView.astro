@@ -1,15 +1,11 @@
 ---
 /**
- * AboutView — the About page body.
+ * ApproachView — the "Who We Are / Approach" page body (`/who-we-are/approach`).
  *
- * Shared by the default-locale route (`/about`) and the locale-prefixed route
- * (`/<locale>/about`). All copy is read from the `pages.about.*` keys in the
- * locale dictionaries (`src/i18n/<locale>.json`) via `t()` / `tData()`, so
+ * All copy is read from the `pages.approach.*` keys in the locale
+ * dictionaries (`src/i18n/<locale>.json`) via `t()` / `tData()`, so
  * translating the page is a matter of editing JSON — no markup changes — and
  * any untranslated key falls back to the default locale automatically.
- *
- * Rendering with the default locale produces the same markup the page had
- * before this was extracted.
  */
 import PageLayout from '@/layouts/PageLayout.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
@@ -31,15 +27,6 @@ interface IconText {
   title: string;
   description: string;
 }
-interface FaqItem {
-  question: string;
-  answer: string;
-}
-interface FaqCard {
-  icon: string;
-  title: string;
-  items: FaqItem[];
-}
 interface TitleText {
   title: string;
   text: string;
@@ -50,28 +37,27 @@ const { locale = defaultLocale } = Astro.props;
 const contactUrl = localizedPath('/contact', locale);
 
 const hero = tData<{ badge: string; titleLead: string; typingWords: string[]; description: string }>(
-  'pages.about.hero',
+  'pages.approach.hero',
   locale
 )!;
 const intro = tData<{ badge: string; heading: string; paragraphs: string[]; facts: IconText[] }>(
-  'pages.about.intro',
+  'pages.approach.intro',
   locale
 )!;
 const principles = tData<{ badge: string; heading: string; lead: string; items: IconText[] }>(
-  'pages.about.principles',
+  'pages.approach.principles',
   locale
 )!;
-const faq = tData<{ badge: string; heading: string; lead: string; cards: FaqCard[] }>('pages.about.faq', locale)!;
 const whyUs = tData<{ badge: string; heading: string; description: string; button: string; cards: TitleText[] }>(
-  'pages.about.whyUs',
+  'pages.approach.whyUs',
   locale
 )!;
-const cta = tData<{ badge: string; heading: string; description: string; button: string }>('pages.about.cta', locale)!;
+const cta = tData<{ badge: string; heading: string; description: string; button: string }>('pages.approach.cta', locale)!;
 ---
 <PageLayout
-  title={t('pages.about.meta.title', locale)}
-  description={t('pages.about.meta.description', locale)}
-  footerBackground="default"
+  title={t('pages.approach.meta.title', locale)}
+  description={t('pages.approach.meta.description', locale)}
+  footerBackground="secondary"
 >
   <Hero layout="centered" size="sm" class="isolate" showHeroHalo>
     <Badge slot="badge" variant="brand" pill>
@@ -90,7 +76,7 @@ const cta = tData<{ badge: string; heading: string; description: string; button:
     </p>
   </Hero>
 
-  <!-- About the theme -->
+  <!-- Intro -->
   <section class="py-[var(--space-section-md)] bg-background-secondary border-t border-border">
     <div class="mx-auto max-w-6xl px-6">
       <div class="grid gap-10 glitch:grid-cols-2 glitch:gap-12">
@@ -108,7 +94,7 @@ const cta = tData<{ badge: string; heading: string; description: string; button:
             </p>
           ))}
         </div>
-        <!-- Right: theme facts card -->
+        <!-- Right: facts card -->
         <div class="flex flex-col h-full" data-reveal data-reveal-eager data-reveal-ease="smooth">
           <Card variant="elevated" padding="lg" class="flex-1 flex flex-col justify-center">
             <div class="grid grid-cols-2 sm:grid-cols-3 glitch:grid-cols-2 gap-x-6 gap-y-8">
@@ -166,49 +152,8 @@ const cta = tData<{ badge: string; heading: string; description: string; button:
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="py-[var(--space-section-md)] bg-background-secondary border-t border-border">
-    <div class="mx-auto max-w-6xl px-6 flex flex-col gap-8">
-      <div class="flex flex-col items-center gap-4 text-center" data-reveal>
-        <div class="flex flex-col items-center gap-6">
-          <Badge variant="brand" pill>{faq.badge}</Badge>
-          <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground">
-            {faq.heading}
-          </h2>
-        </div>
-        <p class="text-lg text-foreground-muted max-w-2xl mx-auto text-balance">
-          {faq.lead}
-        </p>
-      </div>
-
-      <div class="grid gap-6 md:grid-cols-2">
-        {faq.cards.map((card, cardIndex) => (
-          <Card variant="elevated" padding="lg" data-reveal data-reveal-delay={cardIndex + 1}>
-            <div class="flex items-center gap-3 pb-4 border-b border-border">
-              <div class="w-11 h-11 rounded-lg bg-gradient-to-br from-brand-500/20 to-brand-500/5 flex items-center justify-center text-brand-500 shrink-0">
-                <Icon name={card.icon} size="md" />
-              </div>
-              <h3 class="font-display text-base font-semibold text-foreground">{card.title}</h3>
-            </div>
-            <div class="w-full">
-              {card.items.map((item) => (
-                <details class="border-b border-border last:border-0" name={`faq-${cardIndex}`}>
-                  <summary class="flex w-full items-center justify-between text-sm py-4 text-left font-medium text-foreground transition-colors hover:text-foreground-secondary cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                    {item.question}
-                    <Icon name="chevron-down" size="sm" class="faq-icon shrink-0 text-foreground-muted transition-transform duration-200" />
-                  </summary>
-                  <div class="pb-4 text-sm text-foreground-muted leading-relaxed" set:html={item.answer} />
-                </details>
-              ))}
-            </div>
-          </Card>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- Why Cipher Zero -->
-  <section class="py-[var(--space-section-md)] bg-background border-t border-border">
+  <section class="py-[var(--space-section-md)] bg-background-secondary border-t border-border">
     <div class="mx-auto max-w-6xl px-6">
       <div class="grid gap-8 sm:gap-10 glitch:grid-cols-2 glitch:items-center">
         <!-- Text -->
@@ -242,7 +187,7 @@ const cta = tData<{ badge: string; heading: string; description: string; button:
   </section>
 
   <!-- CTA -->
-  <section class="relative z-10 py-[var(--space-section-md)] bg-background-secondary border-t border-border">
+  <section class="relative z-10 py-[var(--space-section-md)] bg-background border-t border-border">
     <!-- Mobile: flat section, no card -->
     <div class="glitch:hidden mx-auto max-w-2xl px-6 text-center" data-reveal>
       <Badge variant="brand" pill class="mb-6">{cta.badge}</Badge>
@@ -273,9 +218,3 @@ const cta = tData<{ badge: string; heading: string; description: string; button:
     </LetterGlitchBand>
   </section>
 </PageLayout>
-
-<style>
-  details[open] > summary .faq-icon {
-    transform: rotate(180deg);
-  }
-</style>

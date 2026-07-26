@@ -1,0 +1,154 @@
+---
+/**
+ * ServiceDetailView — a single "What We Do" service detail page
+ * (e.g. `/what-we-do/cybersecurity`).
+ *
+ * Shared by all seven service pages; each page passes its `serviceKey`
+ * (matching a key under `pages.whatWeDo.*` in the locale dictionaries) and an
+ * icon. Copy is read via `t()` / `tData()`, so adding an eighth service is a
+ * matter of adding a JSON entry + a one-line page file — no new markup.
+ */
+import PageLayout from '@/layouts/PageLayout.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import Card from '@/components/ui/data-display/Card/Card.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import { Hero } from '@/components/hero';
+import { t, tData, defaultLocale, localizedPath } from '@/i18n';
+
+interface Props {
+  /** Locale whose copy this page renders. Defaults to the site default. */
+  locale?: string;
+  /** Key under `pages.whatWeDo.*` this page renders (e.g. 'cybersecurity'). */
+  serviceKey: string;
+  /** Lucide icon name for the hero badge and content card. */
+  icon: string;
+}
+
+interface IncludedItem {
+  lead: string;
+  text: string;
+}
+interface ServiceContent {
+  badge: string;
+  heading: string;
+  paragraphs: string[];
+  included: IncludedItem[];
+  ctaLabel: string;
+}
+
+const { locale = defaultLocale, serviceKey, icon } = Astro.props;
+
+const includedLabel = t('pages.whatWeDo.includedLabel', locale);
+const hero = tData<{ badge: string; titleLead: string; titleHighlight: string; description: string }>(
+  `pages.whatWeDo.${serviceKey}.hero`,
+  locale
+)!;
+const content = tData<ServiceContent>(`pages.whatWeDo.${serviceKey}.content`, locale)!;
+const cta = tData<{ badge: string; heading: string; description: string; button: string }>(
+  `pages.whatWeDo.${serviceKey}.cta`,
+  locale
+)!;
+
+const contactUrl = localizedPath('/contact', locale);
+const whatWeDoUrl = localizedPath('/what-we-do', locale);
+---
+<PageLayout
+  title={t(`pages.whatWeDo.${serviceKey}.meta.title`, locale)}
+  description={t(`pages.whatWeDo.${serviceKey}.meta.description`, locale)}
+  footerBackground="secondary"
+>
+  <Hero layout="centered" size="sm" class="isolate" showHeroHalo>
+    <Badge slot="badge" variant="brand" pill>
+      <Icon name={icon} size="sm" />
+      {hero.badge}
+    </Badge>
+    <h1 slot="title">
+      <span class="text-foreground">{hero.titleLead}</span><br />
+      <span class="text-brand-500">{hero.titleHighlight}</span>
+    </h1>
+
+    <p slot="description">
+      {hero.description}
+    </p>
+  </Hero>
+
+  <!-- Content -->
+  <section class="py-[var(--space-section-md)] bg-background-secondary border-t border-border">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="grid gap-10 glitch:grid-cols-2 glitch:gap-12 glitch:items-start">
+        <!-- Text -->
+        <div class="flex flex-col gap-4 sm:items-center sm:text-center glitch:items-start glitch:text-left" data-reveal data-reveal-eager data-reveal-ease="smooth">
+          <div class="flex flex-col gap-6 sm:items-center glitch:items-start">
+            <Badge variant="brand" pill class="self-start sm:self-center glitch:self-start">
+              <Icon name={icon} size="sm" />
+              {content.badge}
+            </Badge>
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground">
+              {content.heading}
+            </h2>
+          </div>
+          {content.paragraphs.map((paragraph) => (
+            <p class="text-lg text-foreground-muted leading-relaxed sm:max-w-xl sm:mx-auto glitch:max-w-none glitch:mx-0">
+              {paragraph}
+            </p>
+          ))}
+          <Button variant="outline" href={contactUrl} class="self-start sm:self-center glitch:self-start mt-2 sm:hidden glitch:inline-flex">
+            {content.ctaLabel}
+            <Icon name="arrow-right" size="sm" />
+          </Button>
+        </div>
+        <!-- Card -->
+        <div class="sm:max-w-xl sm:mx-auto glitch:max-w-none glitch:mx-0" data-reveal data-reveal-eager data-reveal-ease="smooth">
+          <Card variant="elevated" padding="lg" class="h-full flex flex-col justify-center">
+            <div class="flex items-center gap-3 pb-4 mb-4 border-b border-border sm:justify-center glitch:justify-start">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-500/20 to-brand-500/5 flex items-center justify-center text-brand-500 shrink-0">
+                <Icon name={icon} size="md" />
+              </div>
+              <h3 class="font-display text-base font-semibold text-foreground">{includedLabel}</h3>
+            </div>
+            <ul class="flex flex-col gap-3">
+              {content.included.map((item) => (
+                <li class="flex items-start gap-3">
+                  <Icon name="check" size="sm" class="text-brand-500 shrink-0 mt-1" />
+                  <p class="text-sm text-foreground-muted leading-relaxed">
+                    <span class="font-semibold text-foreground">{item.lead}</span> — {item.text}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        </div>
+        <div class="hidden sm:flex justify-center glitch:hidden" data-reveal data-reveal-delay="2">
+          <Button variant="outline" href={contactUrl}>
+            {content.ctaLabel}
+            <Icon name="arrow-right" size="sm" />
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="relative z-10 py-[var(--space-section-md)] bg-background border-t border-border">
+    <div class="mx-auto max-w-2xl px-6 text-center" data-reveal>
+      <Badge variant="brand" pill class="mb-6">{cta.badge}</Badge>
+      <h2 class="font-display text-4xl font-bold text-foreground mb-4 text-balance">
+        {cta.heading}
+      </h2>
+      <p class="text-lg text-foreground-muted mb-8 text-balance">
+        {cta.description}
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <Button size="lg" href={contactUrl} class="cta-btn-brand">
+          {cta.button}
+          <Icon name="arrow-right" size="sm" />
+        </Button>
+        <Button size="lg" variant="outline" href={whatWeDoUrl}>
+          {t('pages.whatWeDo.backToOverview', locale)}
+          <Icon name="arrow-right" size="sm" />
+        </Button>
+      </div>
+    </div>
+  </section>
+</PageLayout>

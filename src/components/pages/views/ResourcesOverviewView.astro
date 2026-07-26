@@ -1,0 +1,118 @@
+---
+/**
+ * ResourcesOverviewView — the "Resources" hub page body (`/resources`).
+ *
+ * Lists the Knowledge Hub, Blog, News, Events, Special Offers, and
+ * Newsletters pages as cards. The Blog card links to the site's existing
+ * `/blog` collection rather than a `/resources/blog` route (flagged via
+ * `external` in the JSON) — copy is read from `pages.resources.overview.*`.
+ */
+import PageLayout from '@/layouts/PageLayout.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import Card from '@/components/ui/data-display/Card/Card.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import { Hero } from '@/components/hero';
+import { t, tData, defaultLocale, localizedPath } from '@/i18n';
+
+interface Props {
+  /** Locale whose copy this page renders. Defaults to the site default. */
+  locale?: string;
+}
+
+interface ResourceCard {
+  slug: string;
+  icon: string;
+  title: string;
+  description: string;
+  /** True for the Blog card, whose slug is a top-level route (`/blog`), not nested under `/resources`. */
+  external?: boolean;
+}
+
+const { locale = defaultLocale } = Astro.props;
+
+const hero = tData<{ badge: string; titleLead: string; titleHighlight: string; description: string }>(
+  'pages.resources.overview.hero',
+  locale
+)!;
+const servicesLabel = t('pages.resources.overview.servicesLabel', locale);
+const resources = tData<ResourceCard[]>('pages.resources.overview.services', locale)!;
+const cta = tData<{ badge: string; heading: string; description: string; button: string }>(
+  'pages.resources.overview.cta',
+  locale
+)!;
+
+const contactUrl = localizedPath('/contact', locale);
+
+function resourceHref(resource: ResourceCard): string {
+  return resource.external ? localizedPath(`/${resource.slug}`, locale) : localizedPath(`/resources/${resource.slug}`, locale);
+}
+---
+<PageLayout
+  title={t('pages.resources.overview.meta.title', locale)}
+  description={t('pages.resources.overview.meta.description', locale)}
+  footerBackground="secondary"
+>
+  <Hero layout="centered" size="sm" class="isolate" showHeroHalo>
+    <Badge slot="badge" variant="brand" pill>
+      <Icon name="life-buoy" size="sm" />
+      {hero.badge}
+    </Badge>
+    <h1 slot="title">
+      <span class="text-foreground">{hero.titleLead}</span><br />
+      <span class="text-brand-500">{hero.titleHighlight}</span>
+    </h1>
+
+    <p slot="description">
+      {hero.description}
+    </p>
+  </Hero>
+
+  <!-- Resources grid -->
+  <section class="py-[var(--space-section-md)] bg-background-secondary border-t border-border">
+    <div class="mx-auto max-w-6xl px-6 flex flex-col gap-8">
+      <div class="flex flex-col items-center gap-4 text-center" data-reveal>
+        <Badge variant="brand" pill>{servicesLabel}</Badge>
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {resources.map((resource, i) => (
+          <Card hover href={resourceHref(resource)} class="group flex flex-col" data-reveal data-reveal-delay={i % 3 || undefined}>
+            <div class="flex items-start gap-4 sm:flex-col sm:items-center sm:gap-3 sm:text-center lg:flex-row lg:items-start lg:gap-4 lg:text-left">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500/20 to-brand-500/5 flex items-center justify-center text-brand-500 shrink-0">
+                <Icon name={resource.icon} size="sm" />
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="text-base font-semibold text-foreground">{resource.title}</h3>
+                <p class="text-sm text-foreground-muted leading-relaxed mt-1.5">
+                  {resource.description}
+                </p>
+                <span class="inline-flex items-center gap-1 text-sm font-medium text-brand-500 mt-3 group-hover:gap-2 transition-all">
+                  {t('pages.home.services.learnMore', locale)}
+                  <Icon name="arrow-right" size="sm" />
+                </span>
+              </div>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="relative z-10 py-[var(--space-section-md)] bg-background border-t border-border">
+    <div class="mx-auto max-w-2xl px-6 text-center" data-reveal>
+      <Badge variant="brand" pill class="mb-6">{cta.badge}</Badge>
+      <h2 class="font-display text-4xl font-bold text-foreground mb-4 text-balance">
+        {cta.heading}
+      </h2>
+      <p class="text-lg text-foreground-muted mb-8 text-balance">
+        {cta.description}
+      </p>
+      <Button size="lg" href={contactUrl} class="cta-btn-brand">
+        {cta.button}
+        <Icon name="arrow-right" size="sm" />
+      </Button>
+    </div>
+  </section>
+</PageLayout>

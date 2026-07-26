@@ -1,0 +1,71 @@
+---
+/**
+ * NewslettersView — the "Resources / Newsletters" page body
+ * (`/resources/newsletters`). Embeds the site's existing newsletter signup
+ * form (posts to `/api/newsletter`).
+ */
+import PageLayout from '@/layouts/PageLayout.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import Card from '@/components/ui/data-display/Card/Card.astro';
+import { Hero } from '@/components/hero';
+import NewsletterForm from '@/components/patterns/NewsletterForm.astro';
+import { t, tData, defaultLocale } from '@/i18n';
+
+interface Props {
+  /** Locale whose copy this page renders. Defaults to the site default. */
+  locale?: string;
+}
+
+const { locale = defaultLocale } = Astro.props;
+
+const hero = tData<{ badge: string; titleLead: string; titleHighlight: string; description: string }>(
+  'pages.resources.newsletters.hero',
+  locale
+)!;
+const content = tData<{ badge: string; heading: string; description: string }>(
+  'pages.resources.newsletters.content',
+  locale
+)!;
+---
+<PageLayout
+  title={t('pages.resources.newsletters.meta.title', locale)}
+  description={t('pages.resources.newsletters.meta.description', locale)}
+  footerBackground="secondary"
+>
+  <Hero layout="centered" size="sm" class="isolate" showHeroHalo>
+    <Badge slot="badge" variant="brand" pill>
+      <Icon name="mail" size="sm" />
+      {hero.badge}
+    </Badge>
+    <h1 slot="title">
+      <span class="text-foreground">{hero.titleLead}</span><br />
+      <span class="text-brand-500">{hero.titleHighlight}</span>
+    </h1>
+
+    <p slot="description">
+      {hero.description}
+    </p>
+  </Hero>
+
+  <!-- Signup -->
+  <section class="py-[var(--space-section-md)] bg-background-secondary border-t border-border">
+    <div class="mx-auto max-w-xl px-6" data-reveal>
+      <Card variant="elevated" padding="lg">
+        <div class="flex flex-col items-center gap-3 text-center mb-6">
+          <Badge variant="brand" pill>
+            <Icon name="mail" size="sm" />
+            {content.badge}
+          </Badge>
+          <h2 class="font-display text-2xl font-bold text-foreground">
+            {content.heading}
+          </h2>
+          <p class="text-sm text-foreground-muted leading-relaxed">
+            {content.description}
+          </p>
+        </div>
+        <NewsletterForm />
+      </Card>
+    </div>
+  </section>
+</PageLayout>

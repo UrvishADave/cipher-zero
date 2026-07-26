@@ -1,0 +1,135 @@
+---
+/**
+ * KnowledgeHubView — the "Resources / Knowledge Hub" page body
+ * (`/resources/knowledge-hub`). Cipher Zero's FAQ, badged as the site's
+ * knowledge base.
+ *
+ * All copy is read from the `pages.resources.knowledgeHub.*` keys in the
+ * locale dictionaries (`src/i18n/<locale>.json`) via `t()` / `tData()`, so
+ * translating the page is a matter of editing JSON — no markup changes — and
+ * any untranslated key falls back to the default locale automatically.
+ */
+import PageLayout from '@/layouts/PageLayout.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import Card from '@/components/ui/data-display/Card/Card.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import { Hero } from '@/components/hero';
+import { t, tData, defaultLocale, localizedPath } from '@/i18n';
+
+interface Props {
+  /** Locale whose copy this page renders. Defaults to the site default. */
+  locale?: string;
+}
+
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+interface FaqCard {
+  icon: string;
+  title: string;
+  items: FaqItem[];
+}
+
+const { locale = defaultLocale } = Astro.props;
+
+const contactUrl = localizedPath('/contact', locale);
+
+const hero = tData<{ badge: string; titleLead: string; titleHighlight: string; description: string }>(
+  'pages.resources.knowledgeHub.hero',
+  locale
+)!;
+const faq = tData<{ badge: string; heading: string; lead: string; cards: FaqCard[] }>(
+  'pages.resources.knowledgeHub.faq',
+  locale
+)!;
+const cta = tData<{ badge: string; heading: string; description: string; button: string }>(
+  'pages.resources.knowledgeHub.cta',
+  locale
+)!;
+---
+<PageLayout
+  title={t('pages.resources.knowledgeHub.meta.title', locale)}
+  description={t('pages.resources.knowledgeHub.meta.description', locale)}
+  footerBackground="default"
+>
+  <Hero layout="centered" size="sm" class="isolate" showHeroHalo>
+    <Badge slot="badge" variant="brand" pill>
+      <Icon name="book-open" size="sm" />
+      {hero.badge}
+    </Badge>
+    <h1 slot="title">
+      <span class="text-foreground">{hero.titleLead}</span><br />
+      <span class="text-brand-500">{hero.titleHighlight}</span>
+    </h1>
+
+    <p slot="description">
+      {hero.description}
+    </p>
+  </Hero>
+
+  <!-- FAQ -->
+  <section class="py-[var(--space-section-md)] bg-background-secondary border-t border-border">
+    <div class="mx-auto max-w-6xl px-6 flex flex-col gap-8">
+      <div class="flex flex-col items-center gap-4 text-center" data-reveal>
+        <div class="flex flex-col items-center gap-6">
+          <Badge variant="brand" pill>{faq.badge}</Badge>
+          <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground">
+            {faq.heading}
+          </h2>
+        </div>
+        <p class="text-lg text-foreground-muted max-w-2xl mx-auto text-balance">
+          {faq.lead}
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        {faq.cards.map((card, cardIndex) => (
+          <Card variant="elevated" padding="lg" data-reveal data-reveal-delay={cardIndex + 1}>
+            <div class="flex items-center gap-3 pb-4 border-b border-border">
+              <div class="w-11 h-11 rounded-lg bg-gradient-to-br from-brand-500/20 to-brand-500/5 flex items-center justify-center text-brand-500 shrink-0">
+                <Icon name={card.icon} size="md" />
+              </div>
+              <h3 class="font-display text-base font-semibold text-foreground">{card.title}</h3>
+            </div>
+            <div class="w-full">
+              {card.items.map((item) => (
+                <details class="border-b border-border last:border-0" name={`faq-${cardIndex}`}>
+                  <summary class="flex w-full items-center justify-between text-sm py-4 text-left font-medium text-foreground transition-colors hover:text-foreground-secondary cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                    {item.question}
+                    <Icon name="chevron-down" size="sm" class="faq-icon shrink-0 text-foreground-muted transition-transform duration-200" />
+                  </summary>
+                  <div class="pb-4 text-sm text-foreground-muted leading-relaxed" set:html={item.answer} />
+                </details>
+              ))}
+            </div>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="relative z-10 py-[var(--space-section-md)] bg-background border-t border-border">
+    <div class="mx-auto max-w-2xl px-6 text-center" data-reveal>
+      <Badge variant="brand" pill class="mb-6">{cta.badge}</Badge>
+      <h2 class="font-display text-4xl font-bold text-foreground mb-4 text-balance">
+        {cta.heading}
+      </h2>
+      <p class="text-lg text-foreground-muted mb-8 text-balance">
+        {cta.description}
+      </p>
+      <Button size="lg" href={contactUrl} class="cta-btn-brand">
+        {cta.button}
+        <Icon name="arrow-right" size="sm" />
+      </Button>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  details[open] > summary .faq-icon {
+    transform: rotate(180deg);
+  }
+</style>

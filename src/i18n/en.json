@@ -10,7 +10,35 @@
       "projects": "Projects",
       "blog": "Blog",
       "about": "About",
-      "contact": "Contact"
+      "contact": "Contact",
+      "whoWeAre": "Who We Are",
+      "approach": "Approach",
+      "leadership": "Leadership",
+      "partners": "Partners",
+      "whatWeDo": "What We Do",
+      "cybersecurity": "Cybersecurity",
+      "managedServices": "Managed Services",
+      "infrastructureNetworking": "Infrastructure and Networking",
+      "assessmentServices": "Assessment Services",
+      "strategicBusinessServices": "Strategic Business Services",
+      "cloud": "Cloud",
+      "erpSupport": "3rd Party ERP Support",
+      "whoWeHelp": "Who We Help",
+      "healthcare": "Healthcare",
+      "longTermCare": "Long-Term Care",
+      "manufacturing": "Manufacturing",
+      "financial": "Financial",
+      "government": "Government",
+      "education": "Education",
+      "distribution": "Distribution",
+      "legal": "Legal",
+      "technology": "Technology",
+      "resources": "Resources",
+      "knowledgeHub": "Knowledge Hub",
+      "news": "News",
+      "events": "Events",
+      "specialOffers": "Special Offers",
+      "newsletters": "Newsletters"
     }
   },
   "common": {
@@ -157,13 +185,13 @@
     "followOn": "Follow us on {platform}"
   },
   "pages": {
-    "about": {
+    "approach": {
       "meta": {
-        "title": "About Cipher Zero — Business IT Solutions",
-        "description": "Cipher Zero is a business IT solutions provider based in Sudbury, Ontario — managing, securing, and supporting the technology growing businesses run on."
+        "title": "Our Approach — Cipher Zero",
+        "description": "How Cipher Zero works: a dedicated business IT solutions team based in Sudbury, Ontario — managing, securing, and supporting the technology growing businesses run on."
       },
       "hero": {
-        "badge": "About Us",
+        "badge": "Who We Are",
         "titleLead": "Cipher Zero —",
         "typingWords": ["Managed IT", "Cloud Solutions", "Cybersecurity", "Network Support", "24/7 Helpdesk", "IT Consulting"],
         "description": "Cipher Zero is a business IT solutions provider based in Sudbury, Ontario — managing, securing, and supporting the technology growing businesses run on."
@@ -194,33 +222,6 @@
           { "icon": "zap", "title": "Proactive, Not Reactive", "description": "Systems are monitored and maintained continuously, so small issues get fixed before they become downtime." }
         ]
       },
-      "faq": {
-        "badge": "Good to know",
-        "heading": "Frequently asked questions",
-        "lead": "Everything you need to know before getting started.",
-        "cards": [
-          {
-            "icon": "headset",
-            "title": "Getting Started",
-            "items": [
-              { "question": "How quickly can you take over our IT?", "answer": "Most onboardings are complete within one to two weeks, starting with a full assessment of your current systems so nothing is missed during the handover." },
-              { "question": "Do you work with businesses that already have an IT person?", "answer": "Yes. We regularly work alongside an internal IT contact, handling helpdesk volume, after-hours coverage, or specialised projects like migrations and security audits." },
-              { "question": "What size of business do you support?", "answer": "We work with small and mid-sized businesses — typically 5 to 250 employees — across a range of industries." },
-              { "question": "Do you offer on-site support, or is everything remote?", "answer": "Both. Most issues are resolved remotely for speed, and we schedule on-site visits for hardware, network installs, or anything remote support can't fix." }
-            ]
-          },
-          {
-            "icon": "shield-check",
-            "title": "Support & Service",
-            "items": [
-              { "question": "What are your response times?", "answer": "Critical issues are acknowledged within minutes and prioritised immediately. Standard tickets are typically resolved same-day." },
-              { "question": "How is pricing structured?", "answer": "A fixed monthly rate per user or device, so your IT costs are predictable. Larger projects like migrations are quoted separately, up front." },
-              { "question": "Are your contracts long-term commitments?", "answer": "We keep terms straightforward and reasonable — ask us directly and we'll walk you through the options during your consultation." },
-              { "question": "Can you help us meet compliance requirements?", "answer": "Yes. We support businesses working toward SOC 2, HIPAA, PIPEDA, and similar frameworks, handling the technical controls and documentation." }
-            ]
-          }
-        ]
-      },
       "whyUs": {
         "badge": "Why Cipher Zero",
         "heading": "IT you can actually reach",
@@ -239,104 +240,610 @@
         "button": "Get a free consultation"
       }
     },
-    "services": {
+    "leadership": {
       "meta": {
-        "title": "Services — Managed IT, Cloud, Cybersecurity & Network Support",
-        "description": "Four core IT services for growing businesses: managed IT & helpdesk, cloud & migration, cybersecurity & compliance, and network infrastructure & consulting."
+        "title": "Leadership — Cipher Zero",
+        "description": "How Cipher Zero's leadership shows up for clients — hands-on, accountable, and invested in getting IT right."
       },
-      "includedLabel": "What's included",
       "hero": {
-        "badge": "Services",
-        "titleLead": "Business IT —",
-        "titleHighlight": "managed, secured, and always on.",
-        "description": "Four core services, one dedicated team. From the first helpdesk ticket to your next cloud migration, Cipher Zero keeps your business running.",
-        "jumpLabels": ["Managed IT", "Cloud & Migration", "Cybersecurity", "Network & Consulting"]
+        "badge": "Leadership",
+        "titleLead": "Leadership at",
+        "titleHighlight": "Cipher Zero",
+        "description": "Our team is growing, and we're building it around a simple standard: leadership that stays close to the work, not just the sales pitch."
       },
-      "design": {
-        "badge": "Managed IT",
-        "heading": "IT that just works",
+      "intro": {
+        "badge": "How we lead",
+        "heading": "Hands-on, not hands-off",
         "paragraphs": [
-          "Most businesses don't need a full IT department — they need someone who picks up the phone. Cipher Zero manages your devices, users, and day-to-day IT so small problems get fixed before they cost you an afternoon.",
-          "We monitor your systems around the clock, patch and update quietly in the background, and give your team a real helpdesk to call when something's wrong — not a ticket that disappears into a queue."
-        ],
-        "included": [
-          { "lead": "24/7 monitoring & alerting", "text": "systems watched around the clock, issues flagged before they become outages." },
-          { "lead": "Live helpdesk support", "text": "a real person on the phone or email, not a chatbot loop." },
-          { "lead": "Device & user management", "text": "onboarding, offboarding, and everything in between, handled for you." },
-          { "lead": "Patch & update management", "text": "security patches and software updates applied on a schedule, not forgotten." },
-          { "lead": "Vendor coordination", "text": "we deal with your software and hardware vendors so you don't have to." },
-          { "lead": "Documented systems", "text": "a clear record of your IT environment — no tribal knowledge, no single point of failure." }
-        ],
-        "ctaLabel": "Talk to our helpdesk"
+          "Cipher Zero is built so that leadership stays involved in client accounts, not removed from them behind layers of account managers. When something matters, you're talking to someone who can actually make a decision.",
+          "As the team grows, that standard doesn't change: every engagement gets a named point of contact, clear accountability, and leadership that treats your IT like it's their own business depending on it."
+        ]
       },
-      "development": {
-        "badge": "Cloud & Migration",
-        "heading": "Move to the cloud, without the growing pains",
-        "paragraphs": [
-          "Whether you're leaving an aging server behind or outgrowing your current setup, we plan and run the migration so your team keeps working while it happens — not around a maintenance window that eats your weekend.",
-          "From Microsoft 365 and Google Workspace to secure, automated backups and disaster recovery, we build cloud environments that scale with you and stay recoverable if something goes wrong."
-        ],
-        "included": [
-          { "lead": "Migration planning & execution", "text": "a mapped-out move off legacy systems, with minimal disruption to your team." },
-          { "lead": "Microsoft 365 & Google Workspace", "text": "set up, secured, and licensed correctly from day one." },
-          { "lead": "Automated backup & disaster recovery", "text": "your data recoverable in hours, not lost for good." },
-          { "lead": "Cloud cost optimisation", "text": "right-sized environments so you're not paying for capacity you don't use." },
-          { "lead": "Hybrid & multi-cloud support", "text": "works with what you already have — Azure, AWS, Google Cloud, or a mix." },
-          { "lead": "Ongoing cloud management", "text": "continuous monitoring and tuning after the migration, not just a handoff." }
-        ],
-        "ctaLabel": "Plan your migration"
-      },
-      "performance": {
-        "badge": "Cybersecurity",
-        "heading": "Security built on zero trust",
-        "paragraphs": [
-          "A single breach can cost more than years of IT budget. We design security around zero trust — verify everything, assume nothing — so a compromised device or password doesn't mean a compromised business.",
-          "For businesses that need to meet compliance standards, we handle the technical controls and documentation so audits are a formality, not a fire drill."
-        ],
-        "included": [
-          { "lead": "Endpoint protection", "text": "next-gen antivirus and device monitoring across every laptop, desktop, and phone." },
-          { "lead": "Zero-trust access controls", "text": "multi-factor authentication and least-privilege access, enforced by default." },
-          { "lead": "Email & phishing defence", "text": "filtering and staff training that stop the most common way businesses get breached." },
-          { "lead": "Compliance support", "text": "SOC 2, HIPAA, PIPEDA and other frameworks, with the documentation to prove it." },
-          { "lead": "Security audits & assessments", "text": "a clear picture of your risk, with a prioritised plan to close the gaps." },
-          { "lead": "Incident response", "text": "a plan — and a team — ready before an incident happens, not after." }
-        ],
-        "ctaLabel": "Get a security assessment"
-      },
-      "network": {
-        "badge": "Network & Consulting",
-        "heading": "Infrastructure built to last",
-        "paragraphs": [
-          "Your network is the foundation everything else runs on. We design, install, and maintain the switches, routers, wiring, and Wi-Fi that keep your office connected — vendor-neutral, and built for where your business is headed.",
-          "Beyond the hardware, we act as your IT strategy partner: budgeting, vendor selection, and a technology roadmap that lines up with your business goals instead of chasing every new tool."
-        ],
-        "included": [
-          { "lead": "Network design & installation", "text": "wired and wireless infrastructure sized correctly for your space and headcount." },
-          { "lead": "Hardware procurement", "text": "vendor-neutral recommendations — we work for you, not a manufacturer." },
-          { "lead": "IT strategy & budgeting", "text": "a technology roadmap tied to your business plan, not a sales quota." },
-          { "lead": "Vendor & contract management", "text": "we negotiate and manage your IT vendors so you get what you're paying for." },
-          { "lead": "Structured cabling & Wi-Fi", "text": "clean installs and coverage that reaches every corner of the building." },
-          { "lead": "Scalable architecture", "text": "infrastructure that grows with new hires, sites, and services — no rip-and-replace." }
-        ],
-        "ctaLabel": "Talk to a consultant"
-      },
-      "process": {
-        "badge": "How it works",
-        "heading": "A clear, honest process",
-        "lead": "Four stages, one point of contact, no surprises.",
-        "steps": [
-          { "title": "Discovery & Assessment", "description": "We review your current setup, pain points, and goals — no cost, no obligation." },
-          { "title": "Strategy & Proposal", "description": "A clear plan, timeline, and fixed-price quote. Plain language, no jargon." },
-          { "title": "Implementation", "description": "Rollout in planned stages, with regular check-ins, so your team keeps working." },
-          { "title": "Ongoing Support", "description": "A dedicated point of contact and 24/7 monitoring after go-live — not a one-time project." }
+      "principles": {
+        "badge": "Our standard",
+        "heading": "What you can expect from our leadership",
+        "lead": "Four commitments that guide how we run client engagements, no matter how big the team gets.",
+        "items": [
+          { "icon": "headset", "title": "Hands-On Leadership", "description": "Leadership stays close to client accounts — not just visible at the sales stage and absent afterward." },
+          { "icon": "shield-check", "title": "Accountable by Design", "description": "Every client has a named point of contact, so accountability never gets lost between departments." },
+          { "icon": "award", "title": "Invested in Growth", "description": "Ongoing training and certification for the team, so the advice you get stays current." },
+          { "icon": "map-pin", "title": "Locally Rooted", "description": "Based in Sudbury, Ontario, with decisions made close to the clients they affect." }
         ]
       },
       "cta": {
-        "badge": "Let's talk",
-        "heading": "Ready for IT that keeps up with your business?",
-        "description": "Tell us where things stand today and what you need next. We reply within one business day.",
-        "primary": "Get a free consultation",
-        "secondary": "More about us"
+        "badge": "Get started",
+        "heading": "Want to talk to a decision-maker?",
+        "description": "Reach out and you'll hear back from someone who can actually scope your project — no hand-off required.",
+        "button": "Get a free consultation"
+      }
+    },
+    "partners": {
+      "meta": {
+        "title": "Partners — Cipher Zero",
+        "description": "Cipher Zero's approach to technology partnerships: vendor-neutral advice and a single relationship managing every vendor on your behalf."
+      },
+      "hero": {
+        "badge": "Partners",
+        "titleLead": "Partnerships built on",
+        "titleHighlight": "what's best for you",
+        "description": "We work across the technology landscape, not inside one vendor's stack — so the recommendation you get fits your business, not our commission structure."
+      },
+      "intro": {
+        "badge": "Our stance",
+        "heading": "Vendor-neutral, on purpose",
+        "paragraphs": [
+          "A lot of IT providers push whichever platform pays them the most. Cipher Zero works the other way around: we evaluate cloud, security, and hardware vendors on fit, cost, and reliability, then recommend accordingly — even when that means telling you to stick with what you already have.",
+          "As we grow, we're building formal partnerships with the major cloud and security platforms our clients rely on. In the meantime, our team already works fluently across the ecosystems most small and mid-sized businesses run on."
+        ]
+      },
+      "principles": {
+        "badge": "How we work with vendors",
+        "heading": "One relationship, every vendor",
+        "lead": "You get a single point of contact — we handle the rest behind the scenes.",
+        "items": [
+          { "icon": "shield-check", "title": "Vendor-Neutral by Design", "description": "Recommendations are based on what fits your business, never on which vendor pays the best margin." },
+          { "icon": "cloud", "title": "Broad Platform Coverage", "description": "Comfortable across the major cloud, backup, and security platforms businesses already run on." },
+          { "icon": "users", "title": "One Relationship, Many Vendors", "description": "We manage vendor accounts, renewals, and support tickets on your behalf, so you don't have to." }
+        ]
+      },
+      "cta": {
+        "badge": "Get started",
+        "heading": "Have a specific platform in mind?",
+        "description": "Tell us what you're running today, and we'll tell you honestly whether it's the right fit going forward.",
+        "button": "Get a free consultation"
+      }
+    },
+    "whoWeHelp": {
+      "includedLabel": "How we help",
+      "backToOverview": "See all industries",
+      "overview": {
+        "meta": {
+          "title": "Who We Help — Cipher Zero",
+          "description": "Industries Cipher Zero supports, from healthcare and manufacturing to government, education, and technology companies."
+        },
+        "hero": {
+          "badge": "Who We Help",
+          "titleLead": "Built for businesses",
+          "titleHighlight": "like yours",
+          "description": "Whether you have 5 employees or 250, Cipher Zero fits IT support around how your business actually runs — not a one-size-fits-all contract."
+        },
+        "servicesLabel": "Industries we serve",
+        "services": [
+          { "slug": "healthcare", "icon": "heart-pulse", "title": "Healthcare", "description": "Compliant systems and protected patient data, without slowing down a waiting room." },
+          { "slug": "long-term-care", "icon": "bed", "title": "Long-Term Care", "description": "Reliable, 24/7 systems built for facilities that never close." },
+          { "slug": "manufacturing", "icon": "factory", "title": "Manufacturing", "description": "Shop-floor network reliability and legacy equipment security." },
+          { "slug": "financial", "icon": "landmark", "title": "Financial", "description": "Compliance-heavy environments where data security isn't optional." },
+          { "slug": "government", "icon": "building", "title": "Government", "description": "Secure, accountable IT for municipalities and public offices." },
+          { "slug": "education", "icon": "graduation-cap", "title": "Education", "description": "Reliable systems and student data protection for schools." },
+          { "slug": "distribution", "icon": "truck", "title": "Distribution", "description": "IT that keeps freight and warehouses moving, 24/7." },
+          { "slug": "legal", "icon": "scale", "title": "Legal", "description": "Secure document handling for firms that can't afford a breach." },
+          { "slug": "technology", "icon": "cpu", "title": "Technology", "description": "IT operations support for software and technology companies." }
+        ],
+        "cta": {
+          "badge": "Get started",
+          "heading": "Don't see your industry?",
+          "description": "We support businesses well beyond this list. Tell us what you do and what you need — we'll tell you honestly if we're a fit.",
+          "button": "Get a free consultation"
+        }
+      },
+      "healthcare": {
+        "meta": { "title": "Healthcare IT — Cipher Zero", "description": "Compliant systems, protected patient data, and IT that never slows down a waiting room." },
+        "hero": { "badge": "Who We Help", "titleLead": "IT built for", "titleHighlight": "healthcare", "description": "Compliant systems, protected patient data, and IT that never slows down a waiting room." },
+        "content": {
+          "badge": "Healthcare",
+          "heading": "IT that keeps care moving",
+          "paragraphs": [
+            "Healthcare practices run on systems that can't go down — scheduling, records, and billing all depend on IT that just works. We keep those systems online, secure, and compliant, so your team can focus on patients, not password resets.",
+            "From patient data protection to compliance documentation, we understand the specific pressure healthcare providers are under and build IT around it."
+          ],
+          "included": [
+            { "lead": "HIPAA & PIPEDA-aligned security", "text": "technical controls and documentation to support compliance audits." },
+            { "lead": "EHR & practice management support", "text": "the systems your front desk and clinical staff depend on, kept running." },
+            { "lead": "Patient data protection", "text": "encryption, access controls, and monitoring built around sensitive records." },
+            { "lead": "Minimal-downtime maintenance", "text": "updates scheduled around your hours, not during a full waiting room." },
+            { "lead": "Secure remote access", "text": "for providers who need charts and systems outside the office." }
+          ],
+          "ctaLabel": "Talk to our healthcare IT team"
+        },
+        "cta": { "badge": "Get started", "heading": "Ready for IT that keeps up with your practice?", "description": "Tell us what systems you run today and where they're falling short.", "button": "Talk to our team" }
+      },
+      "longTermCare": {
+        "meta": { "title": "Long-Term Care IT — Cipher Zero", "description": "Reliable systems and protected resident data for care homes and assisted living facilities." },
+        "hero": { "badge": "Who We Help", "titleLead": "IT for", "titleHighlight": "long-term care", "description": "Reliable systems and protected resident data for care homes and assisted living facilities." },
+        "content": {
+          "badge": "Long-Term Care",
+          "heading": "Technology that supports care, not disrupts it",
+          "paragraphs": [
+            "Long-term care facilities run around the clock — IT downtime isn't an inconvenience, it's a risk to residents and staff. We build systems designed for 24/7 operations, with support that answers just as reliably.",
+            "From resident record systems to facility integrations, we support the specific technology long-term care facilities depend on, with the compliance documentation your regulators expect."
+          ],
+          "included": [
+            { "lead": "24/7 monitored systems", "text": "built for facilities that never close." },
+            { "lead": "Resident data protection", "text": "secure records, access controls, and audit trails." },
+            { "lead": "Compliance documentation", "text": "support for the regulatory reporting your facility is required to maintain." },
+            { "lead": "Facility system integration", "text": "working alongside the specialized systems your facility already runs." },
+            { "lead": "Rapid response support", "text": "issues triaged quickly, because downtime here affects care." }
+          ],
+          "ctaLabel": "Talk to our team"
+        },
+        "cta": { "badge": "Get started", "heading": "Ready for IT built around 24/7 care?", "description": "Tell us what systems your facility runs today and where support is falling short.", "button": "Talk to our team" }
+      },
+      "manufacturing": {
+        "meta": { "title": "Manufacturing IT — Cipher Zero", "description": "Keeping production, inventory, and the shop floor connected, without slowing anything down." },
+        "hero": { "badge": "Who We Help", "titleLead": "IT for", "titleHighlight": "manufacturing", "description": "Keeping production, inventory, and the shop floor connected — without slowing anything down." },
+        "content": {
+          "badge": "Manufacturing",
+          "heading": "IT that keeps production running",
+          "paragraphs": [
+            "A network outage on the shop floor doesn't just cost you an email — it costs you production. We design infrastructure and support around uptime, so the systems running your equipment, inventory, and scheduling stay online.",
+            "From ERP integration to securing legacy equipment that was never built with security in mind, we understand the mixed environment most manufacturers actually run."
+          ],
+          "included": [
+            { "lead": "Shop-floor network reliability", "text": "infrastructure built for continuous operations, not a typical office." },
+            { "lead": "Legacy equipment security", "text": "protecting older machines and control systems that can't be patched like a laptop." },
+            { "lead": "ERP & inventory system support", "text": "keeping production, inventory, and scheduling systems connected and running." },
+            { "lead": "Multi-site connectivity", "text": "reliable networking across plants, warehouses, and offices." },
+            { "lead": "Scheduled maintenance windows", "text": "updates planned around your production schedule, not ours." }
+          ],
+          "ctaLabel": "Talk to our team"
+        },
+        "cta": { "badge": "Get started", "heading": "Ready for IT that keeps up with production?", "description": "Tell us what's running on your floor today and where downtime is hurting you most.", "button": "Talk to our team" }
+      },
+      "financial": {
+        "meta": { "title": "Financial Services IT — Cipher Zero", "description": "Compliance-heavy environments where data security isn't optional, and neither is uptime." },
+        "hero": { "badge": "Who We Help", "titleLead": "IT for", "titleHighlight": "financial services", "description": "Compliance-heavy environments where data security isn't optional — and neither is uptime." },
+        "content": {
+          "badge": "Financial",
+          "heading": "Security and uptime, without compromise",
+          "paragraphs": [
+            "Financial services firms operate under some of the strictest data security expectations of any industry — and clients notice the moment something goes wrong. We build IT environments that hold up to that scrutiny.",
+            "From encrypted document handling to audit-ready documentation, we help accounting firms, credit unions, and financial advisors meet the standard their clients and regulators expect."
+          ],
+          "included": [
+            { "lead": "Zero-trust access controls", "text": "multi-factor authentication and least-privilege access as the default." },
+            { "lead": "Secure document handling", "text": "encrypted storage and transfer for sensitive financial records." },
+            { "lead": "Compliance-ready documentation", "text": "audit trails and reporting built in, not bolted on after the fact." },
+            { "lead": "Fraud-aware email security", "text": "filtering and training against the phishing attempts financial firms are targeted with most." },
+            { "lead": "High-availability infrastructure", "text": "systems built to stay online during your busiest reporting periods." }
+          ],
+          "ctaLabel": "Talk to our team"
+        },
+        "cta": { "badge": "Get started", "heading": "Ready for IT that meets your compliance bar?", "description": "Tell us what frameworks you need to meet and what's running today.", "button": "Talk to our team" }
+      },
+      "government": {
+        "meta": { "title": "Government IT — Cipher Zero", "description": "Secure, accountable IT for municipalities and public-sector offices." },
+        "hero": { "badge": "Who We Help", "titleLead": "IT for", "titleHighlight": "local government", "description": "Secure, accountable IT for municipalities and public-sector offices." },
+        "content": {
+          "badge": "Government",
+          "heading": "IT built for public accountability",
+          "paragraphs": [
+            "Municipal and public-sector offices answer to a different standard: budgets are public, records requests are routine, and downtime affects the residents you serve. We build IT that holds up to that accountability.",
+            "From records retention to public-facing systems, we help government offices run reliable, well-documented technology without a full-time IT department."
+          ],
+          "included": [
+            { "lead": "Records retention & access", "text": "systems built around your document retention and freedom-of-information obligations." },
+            { "lead": "Public-sector security posture", "text": "protection appropriate for systems handling resident and public data." },
+            { "lead": "Budget-predictable IT", "text": "fixed monthly costs that hold up to public budget scrutiny." },
+            { "lead": "Legacy system support", "text": "working with the older systems many public offices still depend on." },
+            { "lead": "Vendor & grant technology coordination", "text": "help navigating technology tied to grants or municipal requirements." }
+          ],
+          "ctaLabel": "Talk to our team"
+        },
+        "cta": { "badge": "Get started", "heading": "Ready for IT built for public accountability?", "description": "Tell us what your office runs today and where it needs to be more reliable.", "button": "Talk to our team" }
+      },
+      "education": {
+        "meta": { "title": "Education IT — Cipher Zero", "description": "Reliable systems and student data protection for schools and educational organizations." },
+        "hero": { "badge": "Who We Help", "titleLead": "IT for", "titleHighlight": "schools", "description": "Reliable systems and student data protection for schools and educational organizations." },
+        "content": {
+          "badge": "Education",
+          "heading": "IT that supports learning, not IT tickets",
+          "paragraphs": [
+            "Schools run on a patchwork of systems — student information, learning platforms, and shared devices — often with no dedicated IT staff to manage it. We fill that gap.",
+            "From protecting student data to keeping classroom technology running, we understand the mix of compliance and practicality educational organizations need."
+          ],
+          "included": [
+            { "lead": "Student data protection", "text": "privacy-aware handling of student records and information systems." },
+            { "lead": "Shared device management", "text": "classroom and lab devices kept updated, secure, and working." },
+            { "lead": "Learning platform support", "text": "keeping the systems teachers and students depend on running." },
+            { "lead": "Budget-friendly IT", "text": "fixed, predictable costs that respect education budgets." },
+            { "lead": "Seasonal support scaling", "text": "extra support around the start of the school year, without a year-round contract change." }
+          ],
+          "ctaLabel": "Talk to our team"
+        },
+        "cta": { "badge": "Get started", "heading": "Ready for IT that supports your classrooms?", "description": "Tell us what systems your school runs today and where it's falling short.", "button": "Talk to our team" }
+      },
+      "distribution": {
+        "meta": { "title": "Logistics & Distribution IT — Cipher Zero", "description": "Freight and distribution businesses running on tight schedules that can't afford a network outage." },
+        "hero": { "badge": "Who We Help", "titleLead": "IT for", "titleHighlight": "logistics & distribution", "description": "Freight and distribution businesses running on tight schedules that can't afford a network outage." },
+        "content": {
+          "badge": "Distribution",
+          "heading": "IT that keeps freight moving",
+          "paragraphs": [
+            "In logistics, a network outage doesn't just slow down an office — it stalls trucks, delays shipments, and costs real money. We build infrastructure and support designed around continuous operations.",
+            "From warehouse management systems to multi-site connectivity, we support the specific systems distribution and freight businesses depend on to keep moving."
+          ],
+          "included": [
+            { "lead": "Warehouse & fleet system support", "text": "keeping the systems that track inventory and shipments online." },
+            { "lead": "Multi-site & mobile connectivity", "text": "reliable networking across warehouses, docks, and vehicles." },
+            { "lead": "24/7 monitoring", "text": "issues caught before they stall a shipment, not after." },
+            { "lead": "EDI & partner system integration", "text": "keeping your systems talking to carriers, vendors, and customers." },
+            { "lead": "Rapid-response support", "text": "downtime here costs money by the hour — we treat it that way." }
+          ],
+          "ctaLabel": "Talk to our team"
+        },
+        "cta": { "badge": "Get started", "heading": "Ready for IT that keeps you moving?", "description": "Tell us what's slowing you down today and where uptime matters most.", "button": "Talk to our team" }
+      },
+      "legal": {
+        "meta": { "title": "Legal IT — Cipher Zero", "description": "Secure document handling and dependable uptime for firms that can't afford a data breach." },
+        "hero": { "badge": "Who We Help", "titleLead": "IT for", "titleHighlight": "law firms", "description": "Secure document handling and dependable uptime for firms that can't afford a data breach." },
+        "content": {
+          "badge": "Legal",
+          "heading": "IT built around confidentiality",
+          "paragraphs": [
+            "Law firms handle some of the most sensitive documents any business touches, under strict confidentiality and ethical obligations. We build IT environments designed around that responsibility.",
+            "From secure document management to protecting client confidentiality, we understand what's actually at stake when a law firm's systems go down or get breached."
+          ],
+          "included": [
+            { "lead": "Secure document management", "text": "encrypted storage and access controls for client files." },
+            { "lead": "Client confidentiality safeguards", "text": "access logging and least-privilege permissions across your team." },
+            { "lead": "Practice management system support", "text": "keeping the case and billing systems your firm runs on working." },
+            { "lead": "Court-deadline reliability", "text": "systems built to stay up when a filing deadline can't move." },
+            { "lead": "Compliance-ready documentation", "text": "audit trails ready if a bar association or client ever asks." }
+          ],
+          "ctaLabel": "Talk to our team"
+        },
+        "cta": { "badge": "Get started", "heading": "Ready for IT built around confidentiality?", "description": "Tell us what your firm runs today and where you need more assurance.", "button": "Talk to our team" }
+      },
+      "technology": {
+        "meta": { "title": "Technology Company IT — Cipher Zero", "description": "IT operations support for software and technology businesses that need infrastructure their own team doesn't have time to manage." },
+        "hero": { "badge": "Who We Help", "titleLead": "IT for", "titleHighlight": "tech companies", "description": "IT operations support for software and technology businesses that need infrastructure their own team doesn't have time to manage." },
+        "content": {
+          "badge": "Technology",
+          "heading": "IT support for technology companies",
+          "paragraphs": [
+            "Even tech companies need an IT partner — often more than most. Development teams have opinions about their tools, but rarely time to manage helpdesk tickets, employee onboarding, or the security policies enterprise customers demand.",
+            "We handle the IT operations side — devices, identity, security posture — so your team can stay focused on product instead of internal tooling."
+          ],
+          "included": [
+            { "lead": "Developer-friendly device management", "text": "IT policies that support engineering workflows instead of fighting them." },
+            { "lead": "Compliance-aligned security posture", "text": "the technical controls enterprise customers ask about in security reviews." },
+            { "lead": "Identity & access management", "text": "SSO, provisioning, and de-provisioning handled cleanly as your team grows." },
+            { "lead": "Fast onboarding & offboarding", "text": "new hires productive on day one, departures fully locked out on day one." },
+            { "lead": "Vendor & SaaS management", "text": "keeping track of the sprawl of tools a growing tech company accumulates." }
+          ],
+          "ctaLabel": "Talk to our team"
+        },
+        "cta": { "badge": "Get started", "heading": "Ready for IT operations support?", "description": "Tell us what your team is running today and what's eating up time it shouldn't.", "button": "Talk to our team" }
+      }
+    },
+    "resources": {
+      "includedLabel": "What's included",
+      "backToOverview": "See all resources",
+      "overview": {
+        "meta": {
+          "title": "Resources — Cipher Zero",
+          "description": "Guides, news, events, and updates from Cipher Zero — plus our knowledge hub of frequently asked questions."
+        },
+        "hero": {
+          "badge": "Resources",
+          "titleLead": "Guides, updates, and",
+          "titleHighlight": "answers",
+          "description": "Everything we publish for clients and prospective clients, in one place."
+        },
+        "servicesLabel": "Explore resources",
+        "services": [
+          { "slug": "knowledge-hub", "icon": "book-open", "title": "Knowledge Hub", "description": "Answers to the questions we hear most often, from onboarding to pricing to compliance." },
+          { "slug": "blog", "icon": "pen-line", "title": "Blog", "description": "Articles and updates on IT, cybersecurity, and running a resilient business.", "external": true },
+          { "slug": "news", "icon": "newspaper", "title": "News", "description": "Company announcements and updates from Cipher Zero." },
+          { "slug": "events", "icon": "calendar", "title": "Events", "description": "Upcoming webinars and workshops on IT topics that matter to your business." },
+          { "slug": "special-offers", "icon": "tag", "title": "Special Offers", "description": "Current promotions — and what every new client gets from day one." },
+          { "slug": "newsletters", "icon": "mail", "title": "Newsletters", "description": "Subscribe for IT tips, security alerts, and updates, straight to your inbox." }
+        ],
+        "cta": {
+          "badge": "Get started",
+          "heading": "Can't find what you're looking for?",
+          "description": "Send us a note and we'll get back to you within one business day.",
+          "button": "Contact us"
+        }
+      },
+      "knowledgeHub": {
+        "meta": {
+          "title": "Knowledge Hub — Cipher Zero",
+          "description": "Answers to common questions about getting started with Cipher Zero, response times, pricing, and compliance support."
+        },
+        "hero": {
+          "badge": "Knowledge Hub",
+          "titleLead": "Frequently asked",
+          "titleHighlight": "questions",
+          "description": "Everything you need to know before getting started with Cipher Zero."
+        },
+        "faq": {
+          "badge": "Good to know",
+          "heading": "Frequently asked questions",
+          "lead": "Everything you need to know before getting started.",
+          "cards": [
+            {
+              "icon": "headset",
+              "title": "Getting Started",
+              "items": [
+                { "question": "How quickly can you take over our IT?", "answer": "Most onboardings are complete within one to two weeks, starting with a full assessment of your current systems so nothing is missed during the handover." },
+                { "question": "Do you work with businesses that already have an IT person?", "answer": "Yes. We regularly work alongside an internal IT contact, handling helpdesk volume, after-hours coverage, or specialised projects like migrations and security audits." },
+                { "question": "What size of business do you support?", "answer": "We work with small and mid-sized businesses — typically 5 to 250 employees — across a range of industries." },
+                { "question": "Do you offer on-site support, or is everything remote?", "answer": "Both. Most issues are resolved remotely for speed, and we schedule on-site visits for hardware, network installs, or anything remote support can't fix." }
+              ]
+            },
+            {
+              "icon": "shield-check",
+              "title": "Support & Service",
+              "items": [
+                { "question": "What are your response times?", "answer": "Critical issues are acknowledged within minutes and prioritised immediately. Standard tickets are typically resolved same-day." },
+                { "question": "How is pricing structured?", "answer": "A fixed monthly rate per user or device, so your IT costs are predictable. Larger projects like migrations are quoted separately, up front." },
+                { "question": "Are your contracts long-term commitments?", "answer": "We keep terms straightforward and reasonable — ask us directly and we'll walk you through the options during your consultation." },
+                { "question": "Can you help us meet compliance requirements?", "answer": "Yes. We support businesses working toward SOC 2, HIPAA, PIPEDA, and similar frameworks, handling the technical controls and documentation." }
+              ]
+            }
+          ]
+        },
+        "cta": {
+          "badge": "Get started",
+          "heading": "Still have questions?",
+          "description": "Send us a note and we'll get back to you within one business day.",
+          "button": "Contact us"
+        }
+      },
+      "news": {
+        "meta": { "title": "News — Cipher Zero", "description": "Company announcements and updates from Cipher Zero." },
+        "hero": { "badge": "Resources", "titleLead": "Company", "titleHighlight": "news", "description": "Updates and announcements from Cipher Zero." },
+        "content": {
+          "badge": "News",
+          "heading": "What's new at Cipher Zero",
+          "paragraphs": [
+            "We're just getting this section started. Check back here for company announcements, service updates, and IT news relevant to the businesses we support.",
+            "In the meantime, if you want a direct update on something specific, reach out — we read every message."
+          ]
+        },
+        "cta": { "badge": "Stay in touch", "heading": "Don't want to miss an update?", "description": "Subscribe to our newsletter and we'll let you know when there's news to share.", "button": "Subscribe to updates" }
+      },
+      "events": {
+        "meta": { "title": "Events — Cipher Zero", "description": "Upcoming webinars, workshops, and events from Cipher Zero." },
+        "hero": { "badge": "Resources", "titleLead": "Webinars &", "titleHighlight": "events", "description": "Upcoming webinars, workshops, and events from Cipher Zero." },
+        "content": {
+          "badge": "Events",
+          "heading": "Events, coming soon",
+          "paragraphs": [
+            "We're building out a calendar of webinars and workshops on topics like cybersecurity, cloud migration, and IT budgeting for growing businesses.",
+            "Want to be the first to know when something's scheduled? Get in touch and we'll add you to the list."
+          ]
+        },
+        "cta": { "badge": "Get started", "heading": "Want to be notified?", "description": "Send us a note and we'll let you know as soon as an event is on the calendar.", "button": "Contact us" }
+      },
+      "specialOffers": {
+        "meta": { "title": "Special Offers — Cipher Zero", "description": "Current promotions and offers from Cipher Zero." },
+        "hero": { "badge": "Resources", "titleLead": "Special", "titleHighlight": "offers", "description": "Current promotions and offers from Cipher Zero." },
+        "content": {
+          "badge": "Special Offers",
+          "heading": "No offers running right now",
+          "paragraphs": [
+            "We don't believe in inflated \"regular prices\" just to discount them later. When we do run a genuine promotion — like a free initial assessment for new clients — it'll be posted here.",
+            "In the meantime, every new client gets a free, no-obligation consultation to start."
+          ]
+        },
+        "cta": { "badge": "Get started", "heading": "Want to see what we'd recommend for you?", "description": "Get a free, no-obligation consultation — no offer code required.", "button": "Get a free consultation" }
+      },
+      "newsletters": {
+        "meta": { "title": "Newsletters — Cipher Zero", "description": "Subscribe for IT tips, security alerts, and updates from Cipher Zero." },
+        "hero": { "badge": "Resources", "titleLead": "Stay in the", "titleHighlight": "loop", "description": "Subscribe for IT tips, security alerts, and updates from Cipher Zero — no spam, unsubscribe anytime." },
+        "content": {
+          "badge": "Newsletters",
+          "heading": "Subscribe to our newsletter",
+          "description": "One email, whenever we have something worth sharing — practical IT tips, security alerts, and the occasional company update."
+        }
+      }
+    },
+    "whatWeDo": {
+      "overview": {
+        "meta": {
+          "title": "What We Do — Cipher Zero",
+          "description": "Seven core IT service areas: cybersecurity, managed services, infrastructure and networking, assessment services, strategic business services, cloud, and 3rd party ERP support."
+        },
+        "hero": {
+          "badge": "What We Do",
+          "titleLead": "Everything your business needs from",
+          "titleHighlight": "IT",
+          "description": "Seven core service areas, one dedicated team. Explore what we do, or jump straight to what you need."
+        },
+        "servicesLabel": "Our services",
+        "services": [
+          { "slug": "cybersecurity", "icon": "shield-check", "title": "Cybersecurity", "description": "Zero-trust security, endpoint protection, and compliance support that keeps your business safe." },
+          { "slug": "managed-services", "icon": "headset", "title": "Managed Services", "description": "24/7 monitoring and a real helpdesk your team can call, so problems get fixed before they cost you an afternoon." },
+          { "slug": "infrastructure-and-networking", "icon": "network", "title": "Infrastructure and Networking", "description": "Network design, hardware, and vendor-neutral advice for the infrastructure your business runs on." },
+          { "slug": "assessment-services", "icon": "clipboard-check", "title": "Assessment Services", "description": "A clear, evidence-based picture of your network, security, and IT spend — before you invest another dollar." },
+          { "slug": "strategic-business-services", "icon": "target", "title": "Strategic Business Services", "description": "Virtual CIO guidance and a technology roadmap tied to your business goals." },
+          { "slug": "cloud", "icon": "cloud", "title": "Cloud", "description": "Cloud migration, Microsoft 365, and automated backups that scale with your business." },
+          { "slug": "erp-support", "icon": "database", "title": "3rd Party ERP Support", "description": "Ongoing support for the ERP platform you already run, no matter who implemented it." }
+        ],
+        "cta": {
+          "badge": "Let's talk",
+          "heading": "Not sure where to start?",
+          "description": "Tell us what's going on and we'll point you to the right service — or just start with a conversation.",
+          "button": "Get a free consultation"
+        }
+      },
+      "includedLabel": "What's included",
+      "backToOverview": "See all services",
+      "cybersecurity": {
+        "meta": { "title": "Cybersecurity — Cipher Zero", "description": "Zero-trust security, endpoint protection, and compliance support that keeps your business and customer data safe." },
+        "hero": { "badge": "What We Do", "titleLead": "Security built on", "titleHighlight": "zero trust", "description": "Verify everything, assume nothing — security designed so a compromised device or password doesn't mean a compromised business." },
+        "content": {
+          "badge": "Cybersecurity",
+          "heading": "Security built on zero trust",
+          "paragraphs": [
+            "A single breach can cost more than years of IT budget. We design security around zero trust — verify everything, assume nothing — so a compromised device or password doesn't mean a compromised business.",
+            "For businesses that need to meet compliance standards, we handle the technical controls and documentation so audits are a formality, not a fire drill."
+          ],
+          "included": [
+            { "lead": "Endpoint protection", "text": "next-gen antivirus and device monitoring across every laptop, desktop, and phone." },
+            { "lead": "Zero-trust access controls", "text": "multi-factor authentication and least-privilege access, enforced by default." },
+            { "lead": "Email & phishing defence", "text": "filtering and staff training that stop the most common way businesses get breached." },
+            { "lead": "Compliance support", "text": "SOC 2, HIPAA, PIPEDA and other frameworks, with the documentation to prove it." },
+            { "lead": "Security audits & assessments", "text": "a clear picture of your risk, with a prioritised plan to close the gaps." },
+            { "lead": "Incident response", "text": "a plan — and a team — ready before an incident happens, not after." }
+          ],
+          "ctaLabel": "Get a security assessment"
+        },
+        "cta": { "badge": "Get started", "heading": "Ready to close your security gaps?", "description": "Tell us what you're running today and we'll give you an honest read on your risk.", "button": "Get a security assessment" }
+      },
+      "managedServices": {
+        "meta": { "title": "Managed Services — Cipher Zero", "description": "24/7 monitoring and a real helpdesk your team can call, so IT problems get fixed before they become downtime." },
+        "hero": { "badge": "What We Do", "titleLead": "IT that", "titleHighlight": "just works", "description": "Day-to-day IT management, monitoring, and a helpdesk that actually answers — so small problems get fixed before they cost you an afternoon." },
+        "content": {
+          "badge": "Managed Services",
+          "heading": "IT that just works",
+          "paragraphs": [
+            "Most businesses don't need a full IT department — they need someone who picks up the phone. Cipher Zero manages your devices, users, and day-to-day IT so small problems get fixed before they cost you an afternoon.",
+            "We monitor your systems around the clock, patch and update quietly in the background, and give your team a real helpdesk to call when something's wrong — not a ticket that disappears into a queue."
+          ],
+          "included": [
+            { "lead": "24/7 monitoring & alerting", "text": "systems watched around the clock, issues flagged before they become outages." },
+            { "lead": "Live helpdesk support", "text": "a real person on the phone or email, not a chatbot loop." },
+            { "lead": "Device & user management", "text": "onboarding, offboarding, and everything in between, handled for you." },
+            { "lead": "Patch & update management", "text": "security patches and software updates applied on a schedule, not forgotten." },
+            { "lead": "Vendor coordination", "text": "we deal with your software and hardware vendors so you don't have to." },
+            { "lead": "Documented systems", "text": "a clear record of your IT environment — no tribal knowledge, no single point of failure." }
+          ],
+          "ctaLabel": "Talk to our helpdesk"
+        },
+        "cta": { "badge": "Get started", "heading": "Ready for a helpdesk that actually answers?", "description": "Tell us where things stand today. We reply within one business day.", "button": "Talk to our helpdesk" }
+      },
+      "infrastructureNetworking": {
+        "meta": { "title": "Infrastructure and Networking — Cipher Zero", "description": "Network design, hardware, and vendor-neutral advice for the infrastructure your business runs on." },
+        "hero": { "badge": "What We Do", "titleLead": "Infrastructure built to", "titleHighlight": "last", "description": "Networks, hardware, and a technology roadmap designed for where your business is headed, not just where it is today." },
+        "content": {
+          "badge": "Infrastructure and Networking",
+          "heading": "Infrastructure built to last",
+          "paragraphs": [
+            "Your network is the foundation everything else runs on. We design, install, and maintain the switches, routers, wiring, and Wi-Fi that keep your office connected — vendor-neutral, and built for where your business is headed.",
+            "Beyond the hardware, we act as your IT strategy partner: budgeting, vendor selection, and a technology roadmap that lines up with your business goals instead of chasing every new tool."
+          ],
+          "included": [
+            { "lead": "Network design & installation", "text": "wired and wireless infrastructure sized correctly for your space and headcount." },
+            { "lead": "Hardware procurement", "text": "vendor-neutral recommendations — we work for you, not a manufacturer." },
+            { "lead": "IT strategy & budgeting", "text": "a technology roadmap tied to your business plan, not a sales quota." },
+            { "lead": "Vendor & contract management", "text": "we negotiate and manage your IT vendors so you get what you're paying for." },
+            { "lead": "Structured cabling & Wi-Fi", "text": "clean installs and coverage that reaches every corner of the building." },
+            { "lead": "Scalable architecture", "text": "infrastructure that grows with new hires, sites, and services — no rip-and-replace." }
+          ],
+          "ctaLabel": "Talk to a consultant"
+        },
+        "cta": { "badge": "Get started", "heading": "Ready to fix your network?", "description": "Tell us what you're working with today and where it's falling short.", "button": "Talk to a consultant" }
+      },
+      "assessmentServices": {
+        "meta": { "title": "Assessment Services — Cipher Zero", "description": "A clear, evidence-based picture of your network, security posture, and IT spend, with a prioritized action plan." },
+        "hero": { "badge": "What We Do", "titleLead": "Know where you stand", "titleHighlight": "before you invest", "description": "A clear, evidence-based picture of your network, security, and IT spend — no guesswork, no upsell." },
+        "content": {
+          "badge": "Assessment Services",
+          "heading": "Know where you stand before you invest",
+          "paragraphs": [
+            "Before recommending a fix, we find out what's actually broken. Our assessments give you a clear, evidence-based picture of your network, security posture, and IT spend — no guesswork, no upsell.",
+            "Every assessment ends with a prioritized action plan, ranked by risk and cost, so you know exactly what to tackle first and what can wait."
+          ],
+          "included": [
+            { "lead": "Network & infrastructure audit", "text": "a full inventory of hardware, software, and connections, documented and mapped." },
+            { "lead": "Security risk assessment", "text": "vulnerabilities ranked by severity, with a clear remediation path." },
+            { "lead": "Compliance gap analysis", "text": "measured against the framework you need to meet — SOC 2, HIPAA, PIPEDA, and others." },
+            { "lead": "IT spend review", "text": "a look at what you're paying for versus what you're actually using." },
+            { "lead": "Cloud readiness assessment", "text": "a clear-eyed view of what's ready to migrate and what isn't yet." },
+            { "lead": "Executive summary report", "text": "a plain-language findings report your leadership team can actually use." }
+          ],
+          "ctaLabel": "Book an assessment"
+        },
+        "cta": { "badge": "Get started", "heading": "Want a clear picture of where you stand?", "description": "Book an assessment and get a prioritized, plain-language action plan.", "button": "Book an assessment" }
+      },
+      "strategicBusinessServices": {
+        "meta": { "title": "Strategic Business Services — Cipher Zero", "description": "Virtual CIO guidance, technology roadmapping, and IT budgeting tied to your business goals." },
+        "hero": { "badge": "What We Do", "titleLead": "IT strategy tied to your", "titleHighlight": "business goals", "description": "A virtual CIO in your corner — translating your business goals into a realistic technology plan." },
+        "content": {
+          "badge": "Strategic Business Services",
+          "heading": "A technology roadmap tied to your business goals",
+          "paragraphs": [
+            "IT decisions shouldn't be made in isolation from the business they support. Our strategic services put a virtual CIO in your corner — someone who understands your goals and translates them into a realistic technology plan.",
+            "From budgeting to vendor selection to long-term planning, we help you make IT decisions with confidence instead of chasing every new tool that comes along."
+          ],
+          "included": [
+            { "lead": "Virtual CIO services", "text": "ongoing strategic guidance without the cost of a full-time executive hire." },
+            { "lead": "Technology roadmapping", "text": "a multi-year plan that lines up with your business goals, not vendor sales cycles." },
+            { "lead": "IT budgeting & forecasting", "text": "predictable costs planned a year — or several — ahead." },
+            { "lead": "Vendor selection & negotiation", "text": "we help evaluate and negotiate with vendors so you get the right fit at a fair price." },
+            { "lead": "Mergers & acquisitions IT support", "text": "due diligence and systems integration when your business is growing through acquisition." },
+            { "lead": "Quarterly business reviews", "text": "a regular check-in on what's working, what's not, and what's next." }
+          ],
+          "ctaLabel": "Talk to a strategist"
+        },
+        "cta": { "badge": "Get started", "heading": "Want a technology plan tied to your goals?", "description": "Tell us where your business is headed and we'll help you plan the IT to get there.", "button": "Talk to a strategist" }
+      },
+      "cloud": {
+        "meta": { "title": "Cloud — Cipher Zero", "description": "Cloud migration, Microsoft 365 and Google Workspace setup, and automated backups that scale with your business." },
+        "hero": { "badge": "What We Do", "titleLead": "Move to the cloud,", "titleHighlight": "without the growing pains", "description": "A planned, managed migration so your team keeps working while it happens — not around a maintenance window that eats your weekend." },
+        "content": {
+          "badge": "Cloud",
+          "heading": "Move to the cloud, without the growing pains",
+          "paragraphs": [
+            "Whether you're leaving an aging server behind or outgrowing your current setup, we plan and run the migration so your team keeps working while it happens — not around a maintenance window that eats your weekend.",
+            "From Microsoft 365 and Google Workspace to secure, automated backups and disaster recovery, we build cloud environments that scale with you and stay recoverable if something goes wrong."
+          ],
+          "included": [
+            { "lead": "Migration planning & execution", "text": "a mapped-out move off legacy systems, with minimal disruption to your team." },
+            { "lead": "Microsoft 365 & Google Workspace", "text": "set up, secured, and licensed correctly from day one." },
+            { "lead": "Automated backup & disaster recovery", "text": "your data recoverable in hours, not lost for good." },
+            { "lead": "Cloud cost optimisation", "text": "right-sized environments so you're not paying for capacity you don't use." },
+            { "lead": "Hybrid & multi-cloud support", "text": "works with what you already have — Azure, AWS, Google Cloud, or a mix." },
+            { "lead": "Ongoing cloud management", "text": "continuous monitoring and tuning after the migration, not just a handoff." }
+          ],
+          "ctaLabel": "Plan your migration"
+        },
+        "cta": { "badge": "Get started", "heading": "Ready to move to the cloud?", "description": "Tell us what you're running today and where you want to end up.", "button": "Plan your migration" }
+      },
+      "erpSupport": {
+        "meta": { "title": "3rd Party ERP Support — Cipher Zero", "description": "Ongoing support for the ERP platform you already run, no matter who implemented it." },
+        "hero": { "badge": "What We Do", "titleLead": "ERP support, no matter", "titleHighlight": "who built it", "description": "We support the ERP platforms you already have — troubleshooting, integrations, and a vendor liaison so it stays connected to the rest of your systems." },
+        "content": {
+          "badge": "3rd Party ERP Support",
+          "heading": "Keep your ERP running, no matter who built it",
+          "paragraphs": [
+            "Enterprise resource planning systems are often the most business-critical — and most neglected — software a company runs. We support the ERP platforms you already have, even if we didn't implement them.",
+            "From performance troubleshooting to integration work, we keep your ERP connected to the rest of your systems instead of sitting on an island only one person understands."
+          ],
+          "included": [
+            { "lead": "Multi-platform ERP support", "text": "support across the major ERP platforms small and mid-sized businesses run." },
+            { "lead": "Performance troubleshooting", "text": "diagnosing slow reports, failed syncs, and everything in between." },
+            { "lead": "Integration support", "text": "connecting your ERP to accounting, CRM, and other business systems." },
+            { "lead": "User access & permissions review", "text": "cleaning up who can see and change what, before it becomes a security problem." },
+            { "lead": "Backup & disaster recovery", "text": "making sure your ERP data is recoverable, not just backed up in name." },
+            { "lead": "Vendor liaison", "text": "we deal directly with your ERP vendor's support desk so you don't have to." }
+          ],
+          "ctaLabel": "Get ERP support"
+        },
+        "cta": { "badge": "Get started", "heading": "Is your ERP running smoothly?", "description": "Tell us what platform you're on and what's not working — we'll take it from there.", "button": "Get ERP support" }
       }
     },
     "contact": {
@@ -378,10 +885,10 @@
         "lead": "Four core services, one dedicated team — no juggling vendors.",
         "learnMore": "Learn more",
         "cards": [
-          { "icon": "headset", "title": "Managed IT & Helpdesk", "description": "Round-the-clock monitoring and a real helpdesk your team can call — so IT problems get fixed before they become downtime." },
-          { "icon": "cloud", "title": "Cloud Solutions & Migration", "description": "Move to the cloud without the growing pains. Microsoft 365, Google Workspace, and secure, automated backups." },
-          { "icon": "shield-check", "title": "Cybersecurity & Compliance", "description": "Zero-trust security, endpoint protection, and compliance support that keeps your business — and your customers' data — safe." },
-          { "icon": "network", "title": "Network & Infrastructure", "description": "Design, install, and maintain the network and hardware your business runs on, backed by vendor-neutral advice." }
+          { "slug": "managed-services", "icon": "headset", "title": "Managed IT & Helpdesk", "description": "Round-the-clock monitoring and a real helpdesk your team can call — so IT problems get fixed before they become downtime." },
+          { "slug": "cloud", "icon": "cloud", "title": "Cloud Solutions & Migration", "description": "Move to the cloud without the growing pains. Microsoft 365, Google Workspace, and secure, automated backups." },
+          { "slug": "cybersecurity", "icon": "shield-check", "title": "Cybersecurity & Compliance", "description": "Zero-trust security, endpoint protection, and compliance support that keeps your business — and your customers' data — safe." },
+          { "slug": "infrastructure-and-networking", "icon": "network", "title": "Network & Infrastructure", "description": "Design, install, and maintain the network and hardware your business runs on, backed by vendor-neutral advice." }
         ]
       },
       "howItWorks": {

@@ -1,0 +1,103 @@
+---
+/**
+ * ResourcePlaceholderView — a lightweight "Resources" page for sections that
+ * don't have ongoing content yet (News, Events, Special Offers).
+ *
+ * Shared by all three; each page passes its `resourceKey` (matching a key
+ * under `pages.resources.*` in the locale dictionaries) and an icon.
+ */
+import PageLayout from '@/layouts/PageLayout.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import { Hero } from '@/components/hero';
+import { t, tData, defaultLocale, localizedPath } from '@/i18n';
+
+interface Props {
+  /** Locale whose copy this page renders. Defaults to the site default. */
+  locale?: string;
+  /** Key under `pages.resources.*` this page renders (e.g. 'news'). */
+  resourceKey: string;
+  /** Lucide icon name for the hero badge and content badge. */
+  icon: string;
+}
+
+const { locale = defaultLocale, resourceKey, icon } = Astro.props;
+
+const hero = tData<{ badge: string; titleLead: string; titleHighlight: string; description: string }>(
+  `pages.resources.${resourceKey}.hero`,
+  locale
+)!;
+const content = tData<{ badge: string; heading: string; paragraphs: string[] }>(
+  `pages.resources.${resourceKey}.content`,
+  locale
+)!;
+const cta = tData<{ badge: string; heading: string; description: string; button: string }>(
+  `pages.resources.${resourceKey}.cta`,
+  locale
+)!;
+
+const contactUrl = localizedPath('/contact', locale);
+const resourcesUrl = localizedPath('/resources', locale);
+---
+<PageLayout
+  title={t(`pages.resources.${resourceKey}.meta.title`, locale)}
+  description={t(`pages.resources.${resourceKey}.meta.description`, locale)}
+  footerBackground="secondary"
+>
+  <Hero layout="centered" size="sm" class="isolate" showHeroHalo>
+    <Badge slot="badge" variant="brand" pill>
+      <Icon name={icon} size="sm" />
+      {hero.badge}
+    </Badge>
+    <h1 slot="title">
+      <span class="text-foreground">{hero.titleLead}</span><br />
+      <span class="text-brand-500">{hero.titleHighlight}</span>
+    </h1>
+
+    <p slot="description">
+      {hero.description}
+    </p>
+  </Hero>
+
+  <!-- Content -->
+  <section class="py-[var(--space-section-md)] bg-background-secondary border-t border-border">
+    <div class="mx-auto max-w-2xl px-6 flex flex-col items-center gap-4 text-center" data-reveal>
+      <div class="flex flex-col items-center gap-6">
+        <Badge variant="brand" pill>
+          <Icon name={icon} size="sm" />
+          {content.badge}
+        </Badge>
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground text-balance">
+          {content.heading}
+        </h2>
+      </div>
+      {content.paragraphs.map((paragraph) => (
+        <p class="text-lg text-foreground-muted leading-relaxed">
+          {paragraph}
+        </p>
+      ))}
+      <Button variant="outline" href={resourcesUrl} class="mt-2">
+        {t('pages.resources.backToOverview', locale)}
+        <Icon name="arrow-right" size="sm" />
+      </Button>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="relative z-10 py-[var(--space-section-md)] bg-background border-t border-border">
+    <div class="mx-auto max-w-2xl px-6 text-center" data-reveal>
+      <Badge variant="brand" pill class="mb-6">{cta.badge}</Badge>
+      <h2 class="font-display text-4xl font-bold text-foreground mb-4 text-balance">
+        {cta.heading}
+      </h2>
+      <p class="text-lg text-foreground-muted mb-8 text-balance">
+        {cta.description}
+      </p>
+      <Button size="lg" href={contactUrl} class="cta-btn-brand">
+        {cta.button}
+        <Icon name="arrow-right" size="sm" />
+      </Button>
+    </div>
+  </section>
+</PageLayout>
