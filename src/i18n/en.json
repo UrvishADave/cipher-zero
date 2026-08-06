@@ -212,14 +212,72 @@
           { "icon": "zap", "title": "Fast Response", "description": "Tickets triaged and acted on quickly." }
         ]
       },
-      "principles": {
-        "badge": "Our Approach",
-        "heading": "Built on trust and clarity",
-        "lead": "Every engagement — from a single helpdesk ticket to a full migration — is guided by the same three principles.",
-        "items": [
-          { "icon": "shield-check", "title": "Security First", "description": "Every decision, from a password policy to a server migration, is made with security as the baseline — not an afterthought." },
-          { "icon": "users", "title": "Clear Communication", "description": "Plain-language updates, fixed-price quotes, and a real person to call — no jargon, no surprise invoices." },
-          { "icon": "zap", "title": "Proactive, Not Reactive", "description": "Systems are monitored and maintained continuously, so small issues get fixed before they become downtime." }
+      "process": {
+        "badge": "How we work",
+        "heading": "Six commitments, every engagement",
+        "lead": "From the first conversation to years of support after go-live, this is what shapes how we work with you.",
+        "jumpLabels": ["People First", "Assess", "Plan", "Implement", "Support", "Shared Success"],
+        "stages": [
+          {
+            "id": "people-first",
+            "icon": "heart-handshake",
+            "badge": "People First",
+            "heading": "It starts with your business, not a script",
+            "paragraphs": [
+              "At Cipher Zero, everything starts with the business in front of us, not a sales script. We take the time to understand what actually matters to you — your team, your constraints, your goals — before a single system gets touched.",
+              "Every recommendation we make is built around your business, not a one-size-fits-all package. From the first phone call through years of ongoing support, you get straight answers, real availability, and a team that treats your priorities as our own."
+            ]
+          },
+          {
+            "id": "assess",
+            "icon": "clipboard-check",
+            "badge": "Assess",
+            "heading": "We start by understanding, not selling",
+            "paragraphs": [
+              "Before we propose anything, we look. Our assessment goes past a surface-level checklist — we sit down with your team, walk through how the business actually runs day to day, and map out where the technology is helping and where it's getting in the way.",
+              "The goal isn't just to find problems; it's to understand what success looks like for your business specifically, so what we recommend next is grounded in how you actually work — not a generic template. What comes out of this stage is a clear picture of where you stand today and a realistic path forward, built to hold up as your business changes."
+            ]
+          },
+          {
+            "id": "plan",
+            "icon": "compass",
+            "badge": "Plan",
+            "heading": "A plan shaped around your business, not ours",
+            "paragraphs": [
+              "A good plan is the difference between technology that fits and technology you fight with every day. We treat planning as core to the work, not a formality before the invoice. Every recommendation is built around how your team actually operates — the tools people already use, the workflows that already work, and the ones that don't.",
+              "We're just as focused on how something feels to use as whether it works on paper: clear systems, sensible defaults, and nothing that needs a manual to figure out. The result is a plan that's not just technically sound, but genuinely easier for your team to live with."
+            ]
+          },
+          {
+            "id": "implement",
+            "icon": "rocket",
+            "badge": "Implement",
+            "heading": "Rolled out the way that actually works for you",
+            "paragraphs": [
+              "Every business consumes IT differently — some want everything managed in the cloud, some need to keep systems on-site, and most land somewhere in between. We don't push a single delivery model because it's easier for us; we build around whichever mix of cloud, on-premises, and hybrid actually fits your operations and your budget.",
+              "The right delivery model isn't the trendiest one — it's the one that gets the most value out of what you're already paying for. That means a rollout plan tied to your financial reality and your long-term goals, so you end up with the right technology, delivered the way that actually works."
+            ]
+          },
+          {
+            "id": "support",
+            "icon": "shield-check",
+            "badge": "Support",
+            "heading": "Trust we earn, not assume",
+            "paragraphs": [
+              "We don't expect trust because we said the right things on a sales call — we earn it by showing up the way we said we would, starting with your very first support ticket.",
+              "Every response time we quote, every fixed price we give you, and every promise about what's included is something we intend to actually deliver, because the fastest way to lose a client is to overpromise once. That consistency is what turns a vendor relationship into a real partnership."
+            ]
+          },
+          {
+            "id": "shared-success",
+            "icon": "trending-up",
+            "badge": "Shared Success",
+            "heading": "Your success is the actual scoreboard",
+            "paragraphs": [
+              "We don't measure a good quarter by how much we billed — we measure it by whether our clients are doing better because of the work we did. Every engagement is built so you get more out of it than you put in: more uptime, more security, more time back for your team, for what you're paying.",
+              "Businesses that feel like they're getting real value stick around, refer other businesses, and grow with us — so the healthiest way for Cipher Zero to grow is by consistently making sure our clients come out ahead. That alignment is by design, not an accident."
+            ]
+          }
         ]
       },
       "whyUs": {
@@ -692,26 +750,251 @@
       "includedLabel": "What's included",
       "backToOverview": "See all services",
       "cybersecurity": {
-        "meta": { "title": "Cybersecurity — Cipher Zero", "description": "Zero-trust security, endpoint protection, and compliance support that keeps your business and customer data safe." },
-        "hero": { "badge": "What We Do", "titleLead": "Security built on", "titleHighlight": "zero trust", "description": "Verify everything, assume nothing — security designed so a compromised device or password doesn't mean a compromised business." },
-        "content": {
-          "badge": "Cybersecurity",
-          "heading": "Security built on zero trust",
-          "paragraphs": [
-            "A single breach can cost more than years of IT budget. We design security around zero trust — verify everything, assume nothing — so a compromised device or password doesn't mean a compromised business.",
-            "For businesses that need to meet compliance standards, we handle the technical controls and documentation so audits are a formality, not a fire drill."
-          ],
-          "included": [
-            { "lead": "Endpoint protection", "text": "next-gen antivirus and device monitoring across every laptop, desktop, and phone." },
-            { "lead": "Zero-trust access controls", "text": "multi-factor authentication and least-privilege access, enforced by default." },
-            { "lead": "Email & phishing defence", "text": "filtering and staff training that stop the most common way businesses get breached." },
-            { "lead": "Compliance support", "text": "SOC 2, HIPAA, PIPEDA and other frameworks, with the documentation to prove it." },
-            { "lead": "Security audits & assessments", "text": "a clear picture of your risk, with a prioritised plan to close the gaps." },
-            { "lead": "Incident response", "text": "a plan — and a team — ready before an incident happens, not after." }
-          ],
-          "ctaLabel": "Get a security assessment"
+        "meta": { "title": "Cybersecurity — Cipher Zero", "description": "Proactive cybersecurity: SecOps, managed detection and response, SIEM, XDR, threat intelligence, application security, user protection, and strategy." },
+        "hero": {
+          "badge": "What We Do",
+          "titleLead": "Proactive",
+          "titleHighlight": "Cybersecurity",
+          "description": "Cyberattacks aren't a matter of if, they're a matter of when. We help growing businesses get ahead of threats instead of just reacting to them."
         },
-        "cta": { "badge": "Get started", "heading": "Ready to close your security gaps?", "description": "Tell us what you're running today and we'll give you an honest read on your risk.", "button": "Get a security assessment" }
+        "overview": {
+          "heading": "It's when, not if",
+          "paragraphs": [
+            "Cyberattacks are relentless, and they don't discriminate by company size — from solo operators to Fortune 500s, everyone is a target. Ransomware, phishing, supply chain attacks, and social engineering are only getting more sophisticated, and the businesses that assume they're too small to matter are usually the ones that get hit hardest.",
+            "Without the right strategy and coverage in place, a single breach can compromise your systems, your data, and your reputation — and the cost of cleaning up after an attack is almost always higher than the cost of preventing one. That's why we build cybersecurity around your business from day one, not as an afterthought."
+          ]
+        },
+        "areasLabel": "Our cybersecurity services",
+        "learnMoreLabel": "Learn more",
+        "jumpLabels": ["SecOps", "MDR", "SIEM", "XDR", "Threat Intel", "App Security", "Users", "Strategy"],
+        "areas": [
+          {
+            "id": "secops",
+            "icon": "radar",
+            "title": "Security Operations (SecOps)",
+            "pain": "Chasing every alert yourself isn't sustainable — and it's how real threats get lost in the noise.",
+            "solution": "Cipher Zero's SecOps-as-a-Service puts trained analysts behind your alerts, tools, and response process, so nothing falls through the cracks when your internal team is stretched thin. You get consistent coverage without hiring, training, or burning out an in-house security team.",
+            "detailHref": "/what-we-do/cybersecurity/secops"
+          },
+          {
+            "id": "mdr",
+            "icon": "eye",
+            "title": "Managed Detection & Response (MDR)",
+            "pain": "A lot of \"MDR\" is just an automated script with a marketing label — not someone actually watching.",
+            "solution": "Our MDR service pairs 24/7 monitoring with real analysts who investigate, hunt for threats, and respond, with playbooks built around your environment, not a generic template. When something looks wrong, a person looks at it, not just a dashboard."
+          },
+          {
+            "id": "siem",
+            "icon": "activity",
+            "title": "Security Information & Event Management (SIEM)",
+            "pain": "A SIEM platform is only as good as the person tuning it — left unmanaged, it's just noise and a bigger bill.",
+            "solution": "We manage your SIEM end to end: correlation rules, automation, and round-the-clock monitoring, so the tool you're paying for actually earns its keep instead of burying real threats in false positives."
+          },
+          {
+            "id": "xdr",
+            "icon": "shield-alert",
+            "title": "Extended Detection & Response (XDR)",
+            "pain": "Every vendor has an XDR pitch, and most of them just add another dashboard to ignore.",
+            "solution": "We help you cut through the noise — designing and deploying a detection and response setup that fits the tools you already have, whether that means us managing it fully or working alongside your team."
+          },
+          {
+            "id": "threat-intel",
+            "icon": "crosshair",
+            "title": "Cyber Threat Intelligence",
+            "pain": "Generic threat feeds generate a lot of alerts and very little you can actually act on.",
+            "solution": "We build threat intelligence around your specific environment, industry, and risk profile, so what lands in front of you is relevant and actionable, not just noise from a feed built for nobody in particular."
+          },
+          {
+            "id": "app-security",
+            "icon": "layout-grid",
+            "title": "Application Security",
+            "pain": "Vulnerabilities in your own software are the ones attackers count on nobody checking.",
+            "solution": "From code review to fast remediation guidance, we help you find and fix vulnerabilities before they're exploited — whether you're running modern cloud-native apps, legacy systems, or both."
+          },
+          {
+            "id": "users",
+            "icon": "users",
+            "title": "Users",
+            "pain": "Your team is your biggest asset and, without the right safeguards, your biggest risk.",
+            "solution": "We protect your people with managed endpoint security, email protection, identity management, and security awareness training, built around how your team actually works, not a one-size-fits-all policy."
+          },
+          {
+            "id": "strategy",
+            "icon": "map",
+            "title": "Cybersecurity Strategy",
+            "pain": "Buying more security tools isn't a strategy, and tool overload is its own risk.",
+            "solution": "We help you build a cybersecurity roadmap grounded in your actual risk, with ongoing maturity assessments to track progress. The focus is on what works for your business, not chasing whatever's newest."
+          }
+        ],
+        "cta": { "badge": "Get started", "heading": "Ready to get ahead of the next threat?", "description": "Tell us what you're running today and where the gaps are — we'll give you a clear, honest read on your risk.", "button": "Get a security assessment" }
+      },
+      "secopsDetail": {
+        "meta": {
+          "title": "Security Operations (SecOps) — Cipher Zero",
+          "description": "Cipher Zero's SecOps-as-a-Service: flexible, co-managed security operations that close staffing gaps without adding headcount."
+        },
+        "hero": {
+          "badge": "SecOps",
+          "titleLead": "Turn security operations from",
+          "titleHighlight": "overwhelmed to effective",
+          "description": "Modern security operations teams are under pressure from every direction: an expanding attack surface, nonstop alerts, and a shortage of skilled cybersecurity talent.",
+          "jumpLabels": ["Challenge", "Solution", "Benefits", "Resources", "FAQ", "Contact"]
+        },
+        "challenge": {
+          "id": "challenge",
+          "badge": "The Challenge",
+          "heading": "Security operations under pressure",
+          "lead": "Whether you're just maturing your security operations function or running a full SOC, the pain points look familiar.",
+          "cards": [
+            {
+              "icon": "users",
+              "title": "Security Talent Shortage",
+              "items": [
+                "Nearly 5 million cybersecurity vacancies worldwide",
+                "Demand for cybersecurity workers is growing faster than the talent pool can fill it",
+                "Most open roles ask for prior experience, shrinking the candidate pool further",
+                "By the time someone is trained up, they're often recruited away by a bigger offer"
+              ]
+            },
+            {
+              "icon": "layers",
+              "title": "Tool Sprawl & Complexity",
+              "items": [
+                "Security teams are often \"armored up\" with tools but drowning in complexity",
+                "Dozens of point solutions span endpoints, network, identity, cloud, and email",
+                "Each one demands specialised expertise, continuous tuning, and integration with the rest of the stack",
+                "Without that ongoing care, expensive tools quietly become shelfware instead of protection"
+              ]
+            },
+            {
+              "icon": "bell-ring",
+              "title": "Alert Fatigue & False Positives",
+              "items": [
+                "Security teams can't realistically triage the full volume of daily alerts",
+                "Most of those alerts turn out to be false positives — a poor use of a scarce analyst's time",
+                "The result: missed genuine threats, analyst burnout and turnover",
+                "Over time, trust in the security operations process erodes"
+              ]
+            },
+            {
+              "icon": "moon",
+              "title": "24/7 Expectations, Limited Coverage",
+              "items": [
+                "Security operations isn't a 9-to-5 job — attackers target nights, weekends, and holidays specifically",
+                "Coverage is thinnest exactly when adversaries are most active",
+                "Staffing true around-the-clock coverage in-house is expensive and hard to sustain",
+                "That's especially true for a growing business without a dedicated SOC"
+              ]
+            }
+          ]
+        },
+        "solution": {
+          "id": "solution",
+          "badge": "The Solution",
+          "heading": "Cipher Zero SecOps-as-a-Service",
+          "lead": "A flexible, co-managed security operations model that extends your team without adding headcount.",
+          "weHelpLabel": "We help you:",
+          "weHelp": [
+            "Close cybersecurity staffing gaps",
+            "Get full value from the security tools you already own",
+            "Reduce alert fatigue and false positives",
+            "Improve response times and your overall security posture"
+          ],
+          "howItWorksLabel": "How our SecOps service works",
+          "parts": [
+            {
+              "icon": "clock",
+              "title": "Flexible Service Hours",
+              "text": "Instead of trying to hire another hard-to-find analyst, you subscribe to a bank of monthly security operations hours, used where you need them most:",
+              "items": [
+                "SIEM and SOAR rule and playbook tuning",
+                "EDR/XDR configuration and optimisation",
+                "Cloud and identity security onboarding and monitoring",
+                "Threat hunting and deep-dive investigations",
+                "Security reporting, dashboards, and executive readouts"
+              ]
+            },
+            {
+              "icon": "users",
+              "title": "Consultative Approach",
+              "text": "Not sure how many hours you need or where to focus first? Our security operations specialists assess your current capabilities, identify gaps in coverage, process, and tooling, and recommend a right-sized starting point that complements your existing staff.",
+              "items": [
+                "Assess your current security operations capabilities",
+                "Identify gaps in coverage, process, and tooling",
+                "Recommend a right-sized starting point that complements your existing staff"
+              ],
+              "note": "We act as an extension of your SOC or IT team — not a replacement."
+            },
+            {
+              "icon": "sliders-horizontal",
+              "title": "Quarterly Adjustments",
+              "text": "Your environment and risk profile change constantly, so your SecOps plan should too. Every quarter, we:",
+              "items": [
+                "Review how your hours were used",
+                "Analyse incident trends and alert patterns",
+                "Adjust the mix of activities and hours up or down"
+              ],
+              "note": "This keeps your security operations aligned with real-world threats and business priorities, not last quarter's assumptions."
+            }
+          ]
+        },
+        "benefits": {
+          "id": "benefits",
+          "badge": "Key Benefits",
+          "heading": "Business value of Cipher Zero SecOps",
+          "lead": "With Cipher Zero SecOps-as-a-Service, you can:",
+          "items": [
+            { "icon": "shield-check", "text": "Strengthen your security posture without overloading your internal team" },
+            { "icon": "dollar-sign", "text": "Control cost versus building and retaining a full internal SOC" },
+            { "icon": "battery-charging", "text": "Reduce churn and burnout by offloading repetitive and after-hours work" },
+            { "icon": "package-check", "text": "Eliminate shelfware by tuning and integrating the tools you already have" },
+            { "icon": "compass", "text": "Refocus internal staff on strategy, compliance, and transformation projects" }
+          ]
+        },
+        "resources": {
+          "id": "resources",
+          "badge": "Resources",
+          "heading": "Want to learn more?",
+          "description": "Check our Knowledge Hub for answers to common questions, or subscribe to our newsletter for ongoing security tips and updates.",
+          "primary": "Visit the Knowledge Hub",
+          "primaryHref": "/resources/knowledge-hub",
+          "secondary": "Subscribe to updates",
+          "secondaryHref": "/resources/newsletters"
+        },
+        "faq": {
+          "id": "faq",
+          "badge": "FAQ",
+          "heading": "Frequently asked questions",
+          "items": [
+            {
+              "question": "What are the main challenges facing cybersecurity staffing today?",
+              "answer": "The cybersecurity industry is dealing with a genuine talent shortage — rising threats and fast-evolving tools mean demand for skilled professionals outpaces supply. That leaves teams overworked, tools under-utilised, and coverage full of gaps. Once someone is trained and certified, they're often recruited away by a bigger offer, so the shortage tends to compound over time."
+            },
+            {
+              "question": "How does Cipher Zero's SecOps help with cybersecurity staffing issues?",
+              "answer": "We plug the gap with experienced analysts on flexible hours, so you get the coverage and expertise of a larger security team without the cost and difficulty of hiring one. Your existing staff stay focused on higher-value work instead of alert triage."
+            },
+            {
+              "question": "Will Cipher Zero work with my existing in-house cybersecurity staff?",
+              "answer": "Yes. We're built to complement an internal team, not replace it — handling overflow, after-hours coverage, or specialised work like tuning and threat hunting, while staying coordinated with whoever you already have in place."
+            },
+            {
+              "question": "What is alert fatigue, and how many daily security alerts actually matter?",
+              "answer": "Alert fatigue happens when a security team receives more alerts than they can realistically investigate, so real threats get lost in the noise. Most daily alerts turn out to be false positives — exactly why unmanaged tools burn out analysts without making a business meaningfully safer."
+            },
+            {
+              "question": "Will Cipher Zero's SecOps-as-a-Service help reduce false positives?",
+              "answer": "Yes — reducing false positives is one of the main things our SecOps service is built to do. We continuously tune your detection rules and playbooks against how your environment actually behaves, so the alerts that reach your team are the ones worth acting on."
+            }
+          ]
+        },
+        "cta": {
+          "id": "contact",
+          "badge": "Get started",
+          "heading": "Ready for security operations that actually work?",
+          "description": "Tell us about your current setup and where the gaps are — we'll show you what a right-sized SecOps engagement looks like.",
+          "button": "Get a free consultation"
+        }
       },
       "managedServices": {
         "meta": { "title": "Managed Services — Cipher Zero", "description": "24/7 monitoring and a real helpdesk your team can call, so IT problems get fixed before they become downtime." },
