@@ -1,0 +1,253 @@
+---
+/**
+ * CybersecurityView — the "What We Do / Cybersecurity" page body
+ * (`/what-we-do/cybersecurity`).
+ *
+ * Unlike the other six "What We Do" pages (which share `ServiceDetailView`),
+ * Cybersecurity gets its own dedicated template: eight in-page service areas
+ * (SecOps, MDR, SIEM, XDR, Threat Intel, App Security, Users, Strategy)
+ * reachable via hero jump links, each rendered as a pain/solution card.
+ * Copy is read from `pages.whatWeDo.cybersecurity.*` via `t()` / `tData()`.
+ */
+import PageLayout from '@/layouts/PageLayout.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import Card from '@/components/ui/data-display/Card/Card.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import { Hero } from '@/components/hero';
+import LetterGlitchBand from '@/components/patterns/LetterGlitchBand.astro';
+import { t, tData, defaultLocale, localizedPath } from '@/i18n';
+
+interface Props {
+  /** Locale whose copy this page renders. Defaults to the site default. */
+  locale?: string;
+}
+
+interface Area {
+  id: string;
+  icon: string;
+  title: string;
+  pain: string;
+  solution: string;
+  /** Present only for areas with their own deep-dive page (e.g. SecOps). */
+  detailHref?: string;
+}
+
+const { locale = defaultLocale } = Astro.props;
+
+const hero = tData<{ badge: string; titleLead: string; titleHighlight: string; description: string }>(
+  'pages.whatWeDo.cybersecurity.hero',
+  locale
+)!;
+const overview = tData<{ heading: string; paragraphs: string[] }>(
+  'pages.whatWeDo.cybersecurity.overview',
+  locale
+)!;
+const areasLabel = t('pages.whatWeDo.cybersecurity.areasLabel', locale);
+const learnMoreLabel = t('pages.whatWeDo.cybersecurity.learnMoreLabel', locale);
+const jumpLabels = tData<string[]>('pages.whatWeDo.cybersecurity.jumpLabels', locale)!;
+const areas = tData<Area[]>('pages.whatWeDo.cybersecurity.areas', locale)!;
+const cta = tData<{ badge: string; heading: string; description: string; button: string }>(
+  'pages.whatWeDo.cybersecurity.cta',
+  locale
+)!;
+
+const contactUrl = localizedPath('/contact', locale);
+---
+<PageLayout
+  title={t('pages.whatWeDo.cybersecurity.meta.title', locale)}
+  description={t('pages.whatWeDo.cybersecurity.meta.description', locale)}
+  footerBackground="secondary"
+>
+  <Hero layout="centered" size="sm" class="isolate cybersecurity-hero" showHeroHalo>
+    <Badge slot="badge" variant="brand" pill>
+      <Icon name="shield-check" size="sm" />
+      {hero.badge}
+    </Badge>
+    <h1 slot="title">
+      <span class="text-foreground">{hero.titleLead}</span><br />
+      <span class="text-brand-500">{hero.titleHighlight}</span>
+    </h1>
+
+    <p slot="description">
+      {hero.description}
+    </p>
+
+    <Fragment slot="actions">
+      {areas.map((area, i) => (
+        <Button size="sm" href={`#${area.id}`} variant="outline">
+          {jumpLabels[i]}
+          <Icon name="arrow-down" size="sm" class="hero-jump-arrow" />
+        </Button>
+      ))}
+    </Fragment>
+  </Hero>
+
+  <!-- Overview -->
+  <section class="py-[var(--space-section-md)] bg-background-secondary border-t border-border">
+    <div class="mx-auto max-w-3xl px-6 flex flex-col items-center gap-4 text-center" data-reveal data-reveal-ease="smooth">
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground text-balance">
+        {overview.heading}
+      </h2>
+      {overview.paragraphs.map((paragraph) => (
+        <p class="text-lg text-foreground-muted leading-relaxed">
+          {paragraph}
+        </p>
+      ))}
+    </div>
+  </section>
+
+  <!-- Service areas -->
+  <section class="py-[var(--space-section-md)] bg-background border-t border-border">
+    <div class="mx-auto max-w-6xl px-6 flex flex-col gap-8">
+      <div class="flex flex-col items-center gap-4 text-center" data-reveal>
+        <Badge variant="brand" pill>{areasLabel}</Badge>
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {areas.map((area, i) => (
+          <Card id={area.id} hover class="scroll-mt-24 flex flex-col" data-reveal data-reveal-delay={i % 3 || undefined}>
+            <div class="flex flex-col gap-3">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-500/20 to-brand-500/5 flex items-center justify-center text-brand-500 shrink-0">
+                <Icon name={area.icon} size="md" />
+              </div>
+              <h3 class="font-display text-base font-semibold text-foreground">{area.title}</h3>
+              <p class="text-sm font-medium text-foreground italic">{area.pain}</p>
+              <p class="text-sm text-foreground-muted leading-relaxed">{area.solution}</p>
+              {area.detailHref && (
+                <a href={area.detailHref} class="inline-flex items-center gap-1 text-sm font-medium text-brand-500 mt-1 hover:gap-2 transition-all">
+                  {learnMoreLabel}
+                  <Icon name="arrow-right" size="sm" />
+                </a>
+              )}
+            </div>
+          </Card>
+        ))}
+      </div>
+
+      <div class="text-center mt-4">
+        <Button variant="outline" href={contactUrl}>
+          {t('pages.whatWeDo.backToOverview', locale)}
+          <Icon name="arrow-right" size="sm" />
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="relative z-10 py-[var(--space-section-md)] bg-background-secondary border-t border-border">
+    <!-- Mobile: flat section, no card -->
+    <div class="glitch:hidden mx-auto max-w-2xl px-6 text-center" data-reveal>
+      <Badge variant="brand" pill class="mb-6">{cta.badge}</Badge>
+      <h2 class="font-display text-4xl font-bold text-foreground mb-4 text-balance">
+        {cta.heading}
+      </h2>
+      <p class="text-lg text-foreground-muted mb-8 text-balance">
+        {cta.description}
+      </p>
+      <Button size="lg" href={contactUrl} class="cta-btn-brand">
+        {cta.button}
+        <Icon name="arrow-right" size="sm" />
+      </Button>
+    </div>
+
+    <!-- Desktop: contained LetterGlitch band with glass card -->
+    <LetterGlitchBand>
+      <h2 class="font-display text-4xl font-bold text-foreground mb-4 text-balance">
+        {cta.heading}
+      </h2>
+      <p class="text-lg text-foreground-muted mb-8 text-balance">
+        {cta.description}
+      </p>
+      <Button size="lg" href={contactUrl} class="hero-btn-brand">
+        {cta.button}
+        <Icon name="arrow-right" size="sm" />
+      </Button>
+    </LetterGlitchBand>
+  </section>
+</PageLayout>
+
+<style is:global>
+  /* Gentle "scroll down" bounce on the hero jump-button arrows — same motion
+     language as other jump heroes on the site. */
+  .cybersecurity-hero .hero-jump-arrow {
+    animation: hero-jump-arrow-bounce 1.8s ease-in-out infinite;
+  }
+  @keyframes hero-jump-arrow-bounce {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(4px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cybersecurity-hero .hero-jump-arrow { animation: none; }
+  }
+
+  /* Page-local override: anchor links on this page should land the card
+     flush below the fixed header instead of tucked underneath it. */
+  html { scroll-padding-top: 4rem; }
+  @media (max-height: 600px) { html { scroll-padding-top: 4rem; } }
+  @media (min-width: 1024px) { html { scroll-padding-top: 4rem; } }
+
+  /* In-page anchor jumps (the hero jump buttons) tag their destination — and
+     everything above it — with .reveal-instant so the content is already in
+     its final position when the smooth-scroll lands, instead of sliding in
+     mid-jump. Natural scrolling is untouched and still animates. */
+  .reveal-instant[data-reveal],
+  .reveal-instant [data-reveal],
+  .reveal-instant[data-reveal-children] > *,
+  .reveal-instant [data-reveal-children] > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+</style>
+
+<script is:inline>
+  /* When a hero jump button is clicked — or the page is opened directly on
+     one of the service-area anchors (e.g. /what-we-do/cybersecurity#mdr) —
+     the destination card (and everything the jump scrolls past) is snapped
+     to its revealed state before the scroll lands, so cards don't slide in
+     mid-jump. Cards below the target stay observed, so natural scrolling
+     still animates normally. */
+  (function () {
+    function initCybersecurityHeroJump() {
+      const hero = document.querySelector('.cybersecurity-hero');
+      if (!hero) return;
+      const buttons = hero.querySelectorAll('a[href^="#"]');
+      if (!buttons.length) return;
+
+      function revealUpToAndIncluding(target) {
+        const reveals = document.querySelectorAll('[data-reveal], [data-reveal-children]');
+        Array.prototype.forEach.call(reveals, function (el) {
+          const targetFollowsEl =
+            el.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING;
+          if (el === target || target.contains(el) || targetFollowsEl) {
+            el.classList.add('reveal-instant', 'is-visible');
+          }
+        });
+      }
+
+      const targetIds = [];
+      Array.prototype.forEach.call(buttons, function (btn) {
+        const hash = btn.getAttribute('href');
+        const id = hash ? hash.slice(1) : '';
+        if (id) targetIds.push(id);
+        btn.addEventListener('click', function () {
+          const target = id && document.getElementById(id);
+          if (target) revealUpToAndIncluding(target);
+        });
+      });
+
+      const initialId = location.hash ? location.hash.slice(1) : '';
+      if (initialId && targetIds.indexOf(initialId) !== -1) {
+        const target = document.getElementById(initialId);
+        if (target) revealUpToAndIncluding(target);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initCybersecurityHeroJump);
+    } else {
+      initCybersecurityHeroJump();
+    }
+  })();
+</script>
