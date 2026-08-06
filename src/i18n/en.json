@@ -781,49 +781,56 @@
             "icon": "eye",
             "title": "Managed Detection & Response (MDR)",
             "pain": "A lot of \"MDR\" is just an automated script with a marketing label — not someone actually watching.",
-            "solution": "Our MDR service pairs 24/7 monitoring with real analysts who investigate, hunt for threats, and respond, with playbooks built around your environment, not a generic template. When something looks wrong, a person looks at it, not just a dashboard."
+            "solution": "Our MDR service pairs 24/7 monitoring with real analysts who investigate, hunt for threats, and respond, with playbooks built around your environment, not a generic template. When something looks wrong, a person looks at it, not just a dashboard.",
+            "detailHref": "/what-we-do/cybersecurity/mdr"
           },
           {
             "id": "siem",
             "icon": "activity",
             "title": "Security Information & Event Management (SIEM)",
             "pain": "A SIEM platform is only as good as the person tuning it — left unmanaged, it's just noise and a bigger bill.",
-            "solution": "We manage your SIEM end to end: correlation rules, automation, and round-the-clock monitoring, so the tool you're paying for actually earns its keep instead of burying real threats in false positives."
+            "solution": "We manage your SIEM end to end: correlation rules, automation, and round-the-clock monitoring, so the tool you're paying for actually earns its keep instead of burying real threats in false positives.",
+            "detailHref": "/what-we-do/cybersecurity/siem"
           },
           {
             "id": "xdr",
             "icon": "shield-alert",
             "title": "Extended Detection & Response (XDR)",
             "pain": "Every vendor has an XDR pitch, and most of them just add another dashboard to ignore.",
-            "solution": "We help you cut through the noise — designing and deploying a detection and response setup that fits the tools you already have, whether that means us managing it fully or working alongside your team."
+            "solution": "We help you cut through the noise — designing and deploying a detection and response setup that fits the tools you already have, whether that means us managing it fully or working alongside your team.",
+            "detailHref": "/what-we-do/cybersecurity/xdr"
           },
           {
             "id": "threat-intel",
             "icon": "crosshair",
             "title": "Cyber Threat Intelligence",
             "pain": "Generic threat feeds generate a lot of alerts and very little you can actually act on.",
-            "solution": "We build threat intelligence around your specific environment, industry, and risk profile, so what lands in front of you is relevant and actionable, not just noise from a feed built for nobody in particular."
+            "solution": "We build threat intelligence around your specific environment, industry, and risk profile, so what lands in front of you is relevant and actionable, not just noise from a feed built for nobody in particular.",
+            "detailHref": "/what-we-do/cybersecurity/threat-intel"
           },
           {
             "id": "app-security",
             "icon": "layout-grid",
             "title": "Application Security",
             "pain": "Vulnerabilities in your own software are the ones attackers count on nobody checking.",
-            "solution": "From code review to fast remediation guidance, we help you find and fix vulnerabilities before they're exploited — whether you're running modern cloud-native apps, legacy systems, or both."
+            "solution": "From code review to fast remediation guidance, we help you find and fix vulnerabilities before they're exploited — whether you're running modern cloud-native apps, legacy systems, or both.",
+            "detailHref": "/what-we-do/cybersecurity/app-security"
           },
           {
             "id": "users",
             "icon": "users",
             "title": "Users",
             "pain": "Your team is your biggest asset and, without the right safeguards, your biggest risk.",
-            "solution": "We protect your people with managed endpoint security, email protection, identity management, and security awareness training, built around how your team actually works, not a one-size-fits-all policy."
+            "solution": "We protect your people with managed endpoint security, email protection, identity management, and security awareness training, built around how your team actually works, not a one-size-fits-all policy.",
+            "detailHref": "/what-we-do/cybersecurity/users"
           },
           {
             "id": "strategy",
             "icon": "map",
             "title": "Cybersecurity Strategy",
             "pain": "Buying more security tools isn't a strategy, and tool overload is its own risk.",
-            "solution": "We help you build a cybersecurity roadmap grounded in your actual risk, with ongoing maturity assessments to track progress. The focus is on what works for your business, not chasing whatever's newest."
+            "solution": "We help you build a cybersecurity roadmap grounded in your actual risk, with ongoing maturity assessments to track progress. The focus is on what works for your business, not chasing whatever's newest.",
+            "detailHref": "/what-we-do/cybersecurity/strategy"
           }
         ],
         "cta": { "badge": "Get started", "heading": "Ready to get ahead of the next threat?", "description": "Tell us what you're running today and where the gaps are — we'll give you a clear, honest read on your risk.", "button": "Get a security assessment" }
@@ -993,6 +1000,1185 @@
           "badge": "Get started",
           "heading": "Ready for security operations that actually work?",
           "description": "Tell us about your current setup and where the gaps are — we'll show you what a right-sized SecOps engagement looks like.",
+          "button": "Get a free consultation"
+        }
+      },
+      "mdrDetail": {
+        "meta": {
+          "title": "Managed Detection & Response (MDR) — Cipher Zero",
+          "description": "Cipher Zero's MDR: 24/7 monitoring, real analysts, and threat response built around the tools you already have — not a generic playbook."
+        },
+        "hero": {
+          "badge": "MDR",
+          "titleLead": "Managed detection that's actually",
+          "titleHighlight": "managed",
+          "description": "Most \"MDR\" is an automated script with a marketing label. Ours pairs 24/7 monitoring with real analysts who investigate, hunt, and respond, before a minor alert becomes a major incident.",
+          "jumpLabels": ["Challenge", "Solution", "Benefits", "Resources", "FAQ", "Contact"]
+        },
+        "challenge": {
+          "id": "challenge",
+          "badge": "The Challenge",
+          "heading": "Why most MDR falls short",
+          "lead": "Attacks move fast, and most \"managed\" detection services aren't built to keep up.",
+          "cards": [
+            {
+              "icon": "zap",
+              "title": "Threats That Move Faster Than Static Defenses",
+              "items": [
+                "Automated, fast-moving attacks probe and adapt in minutes, not days",
+                "Signature-based tools and static playbooks were built for yesterday's threats",
+                "By the time a rule catches up, the attacker has already moved on",
+                "Static defenses buy time attackers simply don't give you"
+              ]
+            },
+            {
+              "icon": "bell-ring",
+              "title": "Alert Fatigue That Buries Real Threats",
+              "items": [
+                "A single environment can throw off thousands of alerts a week",
+                "Most of them are false positives — a poor use of a stretched team's time",
+                "High-fidelity signals get lost in the noise right alongside the junk",
+                "The result is slower response, exactly when speed matters most"
+              ]
+            },
+            {
+              "icon": "layers",
+              "title": "Tool Sprawl Without a Plan Behind It",
+              "items": [
+                "SIEMs, endpoint agents, and firewalls that don't talk to each other",
+                "Each tool demands its own tuning, licensing, and expertise",
+                "Retention and licensing costs climb faster than the budget around them",
+                "Disconnected tools quietly become expensive shelfware"
+              ]
+            },
+            {
+              "icon": "moon",
+              "title": "24/7 Coverage Nobody Can Staff Alone",
+              "items": [
+                "True around-the-clock monitoring takes multiple senior analysts, not one",
+                "Finding and keeping experienced security talent is its own ongoing battle",
+                "Attackers specifically target nights, weekends, and holidays",
+                "Coverage gaps are exactly where the worst incidents start"
+              ]
+            }
+          ]
+        },
+        "solution": {
+          "id": "solution",
+          "badge": "The Solution",
+          "heading": "Cipher Zero Managed Detection & Response",
+          "lead": "Real 24/7 monitoring and response, matched to the tools you already have, not a one-size-fits-all package.",
+          "weHelpLabel": "We help you:",
+          "weHelp": [
+            "Detect and contain threats before they become a business-impacting incident",
+            "Get full value from the endpoint and SIEM tools you already own",
+            "Cut through alert noise so your team only sees what actually matters",
+            "Maintain real 24/7/365 coverage without staffing a night-shift SOC"
+          ],
+          "howItWorksLabel": "Three ways to work with us",
+          "parts": [
+            {
+              "icon": "shield",
+              "title": "Turnkey MDR",
+              "text": "You don't have a SOC yet, and you don't want to build one just to get proper endpoint coverage. We provide the full stack, monitored and managed end to end.",
+              "items": [
+                "A managed endpoint deployment we own and operate on your behalf",
+                "24/7 monitoring, alert triage, and active threat containment",
+                "Detection rules tuned to your environment, not left on factory defaults"
+              ],
+              "note": "Best for teams with no dedicated SOC and no existing endpoint contract."
+            },
+            {
+              "icon": "key",
+              "title": "Bring Your Own License",
+              "text": "Already locked into a multi-year endpoint protection contract? We manage what you've already paid for instead of asking you to rip and replace it.",
+              "items": [
+                "We connect to your existing endpoint tools through their native APIs",
+                "24/7 monitoring, alert enrichment, and after-hours triage on your license",
+                "You keep ownership of the software; we handle the operational load"
+              ],
+              "note": "Best for teams sitting on unused endpoint investment with no one to run it."
+            },
+            {
+              "icon": "layers",
+              "title": "Full-Stack Coverage",
+              "text": "For businesses that need detection across more than just endpoints. We layer human-reviewed monitoring across your whole environment.",
+              "items": [
+                "Endpoint, network, and cloud signals correlated in one place",
+                "Threat hunting and behavioral analysis, not just alert forwarding",
+                "A single point of accountability for detection and response"
+              ],
+              "note": "Best for growing businesses ready to move past point-in-time tools."
+            }
+          ]
+        },
+        "benefits": {
+          "id": "benefits",
+          "badge": "Key Benefits",
+          "heading": "What managed detection actually changes",
+          "lead": "With Cipher Zero MDR, you can:",
+          "items": [
+            { "icon": "shield-check", "text": "Cut incident investigation time by having analysts triage before it ever reaches you" },
+            { "icon": "filter", "text": "Reduce false-positive noise so your team only sees alerts worth acting on" },
+            { "icon": "dollar-sign", "text": "Get more value out of the SIEM and endpoint tools you're already paying for" },
+            { "icon": "moon", "text": "Maintain real around-the-clock coverage, including nights, weekends, and holidays" },
+            { "icon": "compass", "text": "Free up your internal team to focus on strategy instead of alert triage" }
+          ]
+        },
+        "resources": {
+          "id": "resources",
+          "badge": "Resources",
+          "heading": "Want to learn more?",
+          "description": "Check our Knowledge Hub for answers to common questions, or subscribe to our newsletter for ongoing security tips and updates.",
+          "primary": "Visit the Knowledge Hub",
+          "primaryHref": "/resources/knowledge-hub",
+          "secondary": "Subscribe to updates",
+          "secondaryHref": "/resources/newsletters"
+        },
+        "faq": {
+          "id": "faq",
+          "badge": "FAQ",
+          "heading": "Frequently asked questions",
+          "items": [
+            {
+              "question": "What is Managed Detection & Response (MDR)?",
+              "answer": "MDR is a cybersecurity service that continuously monitors your endpoints and network, investigates suspicious activity, and responds to real threats. It combines automated detection with analysts who actually look at what's happening, instead of relying on prevention tools alone."
+            },
+            {
+              "question": "How is MDR different from antivirus or endpoint protection alone?",
+              "answer": "Antivirus and endpoint protection tools block known threats automatically, but they don't investigate, don't hunt for what's already inside your environment, and don't respond when something slips through. MDR adds the monitoring, human judgment, and response those tools were never built to provide on their own."
+            },
+            {
+              "question": "What does \"human-in-the-loop\" mean for Cipher Zero's MDR?",
+              "answer": "It means automated tools handle detection at machine speed, but a real analyst reviews and signs off before any disruptive action is taken, like isolating a device or escalating an incident. You get the speed of automation without handing unsupervised control of your environment to a tool."
+            },
+            {
+              "question": "Will MDR just bury my team in even more alerts?",
+              "answer": "No, that's the opposite of the point. We triage and investigate before anything reaches you, so what lands in your inbox is something worth acting on, not another item in a queue of false positives."
+            },
+            {
+              "question": "Can MDR work with the endpoint tools we already have?",
+              "answer": "In most cases, yes. If you're already running an endpoint protection platform under contract, we can manage and monitor that existing deployment instead of asking you to switch tools."
+            },
+            {
+              "question": "Does MDR replace our internal IT or security team?",
+              "answer": "No, think of it as the analyst bench you don't have to hire. We handle 24/7 monitoring, triage, and response, so your team can stay focused on the decisions only they can make."
+            }
+          ]
+        },
+        "cta": {
+          "id": "contact",
+          "badge": "Get started",
+          "heading": "Ready for detection that's actually monitored?",
+          "description": "Tell us what you're running today, endpoint tools, a SIEM, or nothing at all, and we'll show you what real MDR coverage looks like for your business.",
+          "button": "Get a free consultation"
+        }
+      },
+      "siemDetail": {
+        "meta": {
+          "title": "Security Information & Event Management (SIEM) — Cipher Zero",
+          "description": "Cipher Zero's Managed SIEM: 24/7 monitoring, real tuning, and full transparency — on-premises, hosted, or cloud-native, sized to your business."
+        },
+        "hero": {
+          "badge": "SIEM",
+          "titleLead": "A SIEM is only as good as",
+          "titleHighlight": "the people running it",
+          "description": "Most SIEM deployments turn into an expensive alert firehose within a year. Ours stays tuned, monitored, and actually watched, not left to drift on factory defaults.",
+          "jumpLabels": ["Challenge", "Solution", "Benefits", "Resources", "FAQ", "Contact"]
+        },
+        "challenge": {
+          "id": "challenge",
+          "badge": "The Challenge",
+          "heading": "SIEM isn't a set-it-and-forget-it tool",
+          "lead": "Modern SIEM platforms ship with far more capability than most teams have time to configure, let alone maintain.",
+          "cards": [
+            {
+              "icon": "layers",
+              "title": "Overwhelming Complexity",
+              "items": [
+                "Modern SIEMs bundle SOAR, threat intelligence, UEBA, and endpoint monitoring into one platform",
+                "MITRE-mapped threat modeling and machine-learning features look great on a data sheet",
+                "Most of that capability sits unused because nobody has time to configure it properly",
+                "Left half-configured, a SIEM becomes an expensive log archive, not a defense"
+              ]
+            },
+            {
+              "icon": "bell-ring",
+              "title": "Noise Without Tuning",
+              "items": [
+                "Out-of-the-box rules generate alerts on everything, including nothing that matters",
+                "Every environment behaves differently, and default thresholds don't reflect that",
+                "Untuned correlation rules bury the alerts actually worth investigating",
+                "A SIEM nobody tunes quietly turns into shelfware with a large monthly bill"
+              ]
+            },
+            {
+              "icon": "dollar-sign",
+              "title": "Licensing and Retention Costs That Creep",
+              "items": [
+                "Log ingestion and retention costs scale with data volume, not with value",
+                "Teams either over-retain out of caution or under-retain and lose visibility",
+                "Without active management, spend grows faster than the protection it buys",
+                "By the time anyone notices, the budget conversation is overdue"
+              ]
+            },
+            {
+              "icon": "user-check",
+              "title": "A SIEM Is Never \"Done\"",
+              "items": [
+                "New log sources, new users, and new threats mean constant tuning is required",
+                "Rules that were accurate six months ago miss what attackers do today",
+                "Maturing a SIEM is ongoing work, not a one-time implementation project",
+                "Few internal teams have the bandwidth to keep up on top of everything else"
+              ]
+            }
+          ]
+        },
+        "solution": {
+          "id": "solution",
+          "badge": "The Solution",
+          "heading": "Cipher Zero Managed SIEM",
+          "lead": "Real people tuning, watching, and maturing your SIEM, whatever platform you're running it on.",
+          "weHelpLabel": "We help you:",
+          "weHelp": [
+            "Turn an underused SIEM into a tool that actually earns its license cost",
+            "Cut false-positive noise so the alerts reaching your team are worth acting on",
+            "Keep detection rules current as your environment and the threat landscape change",
+            "Get real 24/7 coverage without hiring and staffing your own SOC"
+          ],
+          "howItWorksLabel": "Three ways to run your SIEM",
+          "parts": [
+            {
+              "icon": "server",
+              "title": "On-Premises",
+              "text": "Already running a SIEM in-house, or need one deployed that way? We manage it in place.",
+              "items": [
+                "Traditional, in-house deployment on your own infrastructure",
+                "Available through perpetual licensing or a subscription model",
+                "Full configuration, tuning, and monitoring handled by our team"
+              ],
+              "note": "Best for teams with existing on-prem infrastructure or compliance requirements that call for it."
+            },
+            {
+              "icon": "cloud",
+              "title": "Managed SIEM-as-a-Service",
+              "text": "We host, run, and maintain the platform from our own secure infrastructure, so you don't have to.",
+              "items": [
+                "Hosted and operated from our own secured environment",
+                "Hands-off for your team — we own the operational load",
+                "Predictable subscription pricing instead of a capital outlay"
+              ],
+              "note": "Best for teams that want SIEM coverage without owning any of the infrastructure."
+            },
+            {
+              "icon": "layers",
+              "title": "Cloud-Based SaaS",
+              "text": "A scalable, cloud-native SIEM that grows with your business, sized to fit any team.",
+              "items": [
+                "Cloud-native platform — no hardware to buy or maintain",
+                "Scales up or down as your business and log volume change",
+                "Fastest path to full SIEM coverage for a growing business"
+              ],
+              "note": "Best for growing businesses that want to start fast and scale as they go."
+            }
+          ]
+        },
+        "benefits": {
+          "id": "benefits",
+          "badge": "Key Benefits",
+          "heading": "What a properly managed SIEM changes",
+          "lead": "With Cipher Zero Managed SIEM, you can:",
+          "items": [
+            { "icon": "shield-check", "text": "Get real visibility into what's happening across your network, applications, and devices" },
+            { "icon": "filter", "text": "Cut false-positive noise so your team only sees alerts worth investigating" },
+            { "icon": "dollar-sign", "text": "Control licensing and retention costs instead of watching them creep upward unmanaged" },
+            { "icon": "trending-up", "text": "Keep your SIEM continuously tuned and maturing, not frozen at day-one configuration" },
+            { "icon": "moon", "text": "Maintain real 24/7 monitoring and incident response without staffing it yourself" }
+          ]
+        },
+        "resources": {
+          "id": "resources",
+          "badge": "Resources",
+          "heading": "Want to learn more?",
+          "description": "Check our Knowledge Hub for answers to common questions, or subscribe to our newsletter for ongoing security tips and updates.",
+          "primary": "Visit the Knowledge Hub",
+          "primaryHref": "/resources/knowledge-hub",
+          "secondary": "Subscribe to updates",
+          "secondaryHref": "/resources/newsletters"
+        },
+        "faq": {
+          "id": "faq",
+          "badge": "FAQ",
+          "heading": "Frequently asked questions",
+          "items": [
+            {
+              "question": "Why isn't SIEM a \"set it and forget it\" tool?",
+              "answer": "Because your environment doesn't stand still. New users, new log sources, and new attack techniques mean detection rules that were accurate on day one drift out of date within months. A SIEM only stays effective if someone keeps tuning it."
+            },
+            {
+              "question": "What's the difference between on-premises, managed SIEM-as-a-service, and cloud-based SaaS?",
+              "answer": "It comes down to who hosts the platform and how you pay for it. On-premises runs on your own infrastructure under a perpetual or subscription license. Managed SIEM-as-a-Service is hosted and run entirely from our environment. Cloud-based SaaS is a cloud-native platform that scales with you. We'll help you pick the right fit rather than pushing whichever one is easiest for us."
+            },
+            {
+              "question": "Can you manage a SIEM we already have in place?",
+              "answer": "Yes. Co-managed SIEM is one of the most common ways we start: we plug into your existing platform, review its current configuration, and bring it up to a properly tuned baseline before taking on ongoing monitoring."
+            },
+            {
+              "question": "Will a SIEM audit tell us anything we don't already know?",
+              "answer": "Usually, yes. Our audits review configuration, log collection accuracy, retention policy, user access controls, and how well the platform integrates with your other security tools. Most environments have gaps in at least one of those areas that nobody's had time to check."
+            },
+            {
+              "question": "What actually happens when your team sees a real alert?",
+              "answer": "An analyst triages it against your environment, not a generic template, builds out the investigation with logs and context, and takes agreed containment steps, like disabling an account or quarantining an endpoint, if the situation calls for it. You're kept in the loop the whole way, not handed a dashboard and a shrug."
+            },
+            {
+              "question": "Do we get full visibility into what you're doing in our SIEM?",
+              "answer": "Yes. We don't ask you to just trust the certifications. Our co-managed model gives you full visibility into what we're doing, how well, and how quickly, along with unfettered access to your own system at all times."
+            }
+          ]
+        },
+        "cta": {
+          "id": "contact",
+          "badge": "Get started",
+          "heading": "Ready for a SIEM that's actually managed?",
+          "description": "Tell us what platform you're running, or thinking about, and we'll show you what properly tuned, 24/7 SIEM coverage looks like for your business.",
+          "button": "Get a free consultation"
+        }
+      },
+      "xdrDetail": {
+        "meta": {
+          "title": "Extended Detection & Response (XDR) — Cipher Zero",
+          "description": "Cipher Zero's XDR approach: outcomes first, built around the tools you already own, with full visibility instead of a black box."
+        },
+        "hero": {
+          "badge": "XDR",
+          "titleLead": "Extended Detection & Response —",
+          "titleHighlight": "whatever that means to you",
+          "description": "Ask five vendors what XDR means and you'll get five different answers. We start with your outcomes, not a definition, and build a detection and response setup around the tools you already have.",
+          "jumpLabels": ["Challenge", "Solution", "Benefits", "Resources", "FAQ", "Contact"]
+        },
+        "challenge": {
+          "id": "challenge",
+          "badge": "The Challenge",
+          "heading": "Nobody agrees on what XDR actually is",
+          "lead": "Every vendor has an XDR pitch, and most of them define it however's convenient for what they're already selling.",
+          "cards": [
+            {
+              "icon": "help-circle",
+              "title": "No Agreed Definition",
+              "items": [
+                "Some vendors say EDR plus network detection is already \"XDR\"",
+                "Others sell it as a software layer that unifies your existing toolsets",
+                "The definition shifts depending on what the vendor already sells",
+                "That makes it hard to know what you're actually buying"
+              ]
+            },
+            {
+              "icon": "lock",
+              "title": "Lock-In Disguised as Integration",
+              "items": [
+                "Some platforms only work if you also own their underlying technology",
+                "That turns a detection platform into a forced migration",
+                "Ripping out tools you already trust adds cost and disruption",
+                "\"Integrated\" often just means \"locked to one vendor\""
+              ]
+            },
+            {
+              "icon": "eye-off",
+              "title": "Black-Box Delivery",
+              "items": [
+                "Many providers deliver XDR as a black box you're expected to just trust",
+                "Little visibility into how detections are actually built or tuned",
+                "Hard to tell if the service is earning its cost or coasting",
+                "Trust without visibility isn't a real security partnership"
+              ]
+            },
+            {
+              "icon": "target",
+              "title": "Buying Tech Before Defining Outcomes",
+              "items": [
+                "Teams often shop for XDR platforms before deciding what they actually need",
+                "Reduced detection and response times sound good but mean nothing without a baseline",
+                "A platform picked for its feature list may not fit how your team works",
+                "Without clear outcomes first, the tool ends up driving the strategy"
+              ]
+            }
+          ]
+        },
+        "solution": {
+          "id": "solution",
+          "badge": "The Solution",
+          "heading": "Cipher Zero Extended Detection & Response",
+          "lead": "We start with your outcomes, then design an XDR approach around the tools you already have, not a forced rebuild.",
+          "weHelpLabel": "We help you:",
+          "weHelp": [
+            "Cut through vendor noise to define what XDR actually needs to do for you",
+            "Get more value out of security tools you already own, instead of replacing them",
+            "See exactly how your detections are built and tuned, not a black box",
+            "Move at the pace that fits your team, co-managed or fully managed"
+          ],
+          "howItWorksLabel": "How we get there",
+          "parts": [
+            {
+              "icon": "search",
+              "title": "Discover",
+              "text": "Before recommending a platform, we learn what outcomes actually matter to you.",
+              "items": [
+                "What you're trying to achieve: faster detection, full coverage, or something else",
+                "What tools you already have that should be part of the plan",
+                "How much of the day-to-day management you want to keep in-house"
+              ],
+              "note": "No platform gets recommended before this conversation happens."
+            },
+            {
+              "icon": "layout-grid",
+              "title": "Design",
+              "text": "A detection and response approach designed around your environment, not a vendor's default package.",
+              "items": [
+                "Built around your existing tools wherever it makes sense to keep them",
+                "Sized to the coverage and response times you actually need",
+                "A co-managed model if you want visibility into every step, not a black box"
+              ]
+            },
+            {
+              "icon": "rocket",
+              "title": "Deliver",
+              "text": "Implementation and ongoing management, so extended detection and response actually run, not just get installed.",
+              "items": [
+                "Full visibility into how your detections are built and tuned",
+                "Ongoing management so the platform doesn't become another shelf tool",
+                "Your team stays focused on the business while we handle the complexity"
+              ],
+              "note": "You focus on your core business; we handle the complexity of detection and response."
+            }
+          ]
+        },
+        "benefits": {
+          "id": "benefits",
+          "badge": "Key Benefits",
+          "heading": "What the right XDR approach changes",
+          "lead": "With Cipher Zero's XDR approach, you can:",
+          "items": [
+            { "icon": "layers", "text": "Get more value from the security tools you already own instead of replacing them" },
+            { "icon": "eye", "text": "See exactly how your detections work, not a black box you're asked to trust" },
+            { "icon": "clock", "text": "Reduce detection and response times with coverage built around your actual risk" },
+            { "icon": "compass", "text": "Focus on your core business while specialists handle threat detection and response" },
+            { "icon": "handshake", "text": "Work co-managed or fully managed, whichever fits how your team operates" }
+          ]
+        },
+        "resources": {
+          "id": "resources",
+          "badge": "Resources",
+          "heading": "Want to learn more?",
+          "description": "Check our Knowledge Hub for answers to common questions, or subscribe to our newsletter for ongoing security tips and updates.",
+          "primary": "Visit the Knowledge Hub",
+          "primaryHref": "/resources/knowledge-hub",
+          "secondary": "Subscribe to updates",
+          "secondaryHref": "/resources/newsletters"
+        },
+        "faq": {
+          "id": "faq",
+          "badge": "FAQ",
+          "heading": "Frequently asked questions",
+          "items": [
+            {
+              "question": "What actually counts as XDR?",
+              "answer": "Honestly, it depends who you ask. Some vendors call EDR plus network detection \"XDR\"; others sell a software layer that unifies your whole toolset, sometimes requiring you to own their underlying tech to make it work. We don't lead with a definition, we lead with the outcome you're after and build from there."
+            },
+            {
+              "question": "Do we have to replace our current security tools to get XDR?",
+              "answer": "No. Our approach starts by figuring out what you already have and where it fits, not ditching it for a new platform. Some platforms do require you to swap out your existing stack. We'll tell you honestly if that's actually necessary for your case, not because it's easier for us to sell."
+            },
+            {
+              "question": "What does \"discovery, design, delivery\" actually mean?",
+              "answer": "It means we don't recommend a platform on day one. We start by learning what outcomes you're after, whether that's faster detection, full coverage, or specific compliance requirements, then design an approach around your existing tools before delivering and managing it."
+            },
+            {
+              "question": "Will we get visibility into how our detections actually work?",
+              "answer": "Yes. We work co-managed by default, so you're not handed a black box and asked to trust it. You can see how detections are built, tuned, and maintained, the same way you'd expect from any partner you're paying to protect your business."
+            },
+            {
+              "question": "How do you measure whether XDR is actually working?",
+              "answer": "Before anything gets built, we define what success looks like for you: reduced detection and response times, full coverage across your environment, or whatever outcome matters most. That becomes the baseline we measure against, not a generic vendor benchmark."
+            }
+          ]
+        },
+        "cta": {
+          "id": "contact",
+          "badge": "Get started",
+          "heading": "XDR options got your head spinning?",
+          "description": "Tell us what tools you're running and what outcome you're actually after, we'll help you cut through the noise.",
+          "button": "Get a free consultation"
+        }
+      },
+      "threatIntelDetail": {
+        "meta": {
+          "title": "Cyber Threat Intelligence — Cipher Zero",
+          "description": "Cipher Zero's Threat Intelligence: a customized program built around your industry and risk, not a noisy generic feed."
+        },
+        "hero": {
+          "badge": "Threat Intel",
+          "titleLead": "Rethink threat intelligence:",
+          "titleHighlight": "more value, less noise",
+          "description": "Most threat feeds are just noise with a subscription fee, alerts nobody has the staff to verify, and indicators that go stale before anyone acts on them. We build intelligence programs around your business, not a generic feed.",
+          "jumpLabels": ["Challenge", "Solution", "Benefits", "Resources", "FAQ", "Contact"]
+        },
+        "challenge": {
+          "id": "challenge",
+          "badge": "The Challenge",
+          "heading": "Most threat intel is noise, not signal",
+          "lead": "Threat intelligence is only as good as its relevance, and most feeds aren't built with your organization in mind.",
+          "cards": [
+            {
+              "icon": "volume-2",
+              "title": "Noisy, Low-Value Feeds",
+              "items": [
+                "Generic threat feeds generate volume, not relevance",
+                "\"Actionable\" is the word every vendor uses and few actually deliver on",
+                "Most teams don't have the staff to verify data one way or another",
+                "A feed nobody can act on isn't intelligence, it's noise with a subscription fee"
+              ]
+            },
+            {
+              "icon": "clock",
+              "title": "Indicators That Go Stale Fast",
+              "items": [
+                "Machine-readable indicators of compromise are often short-lived",
+                "By the time a feed updates, the attacker has already moved on",
+                "List lookups alone can't keep pace with how fast threats change",
+                "Real value comes from people and process, not just automated matching"
+              ]
+            },
+            {
+              "icon": "dollar-sign",
+              "title": "Real Financial and Compliance Risk",
+              "items": [
+                "Regulators are increasingly holding businesses accountable for their security posture",
+                "The SEC fined more than a dozen banks nearly $2 billion in 2022 alone",
+                "Weak threat intelligence practices can become a compliance liability, not just a security gap",
+                "\"We had a feed\" isn't a defense if nobody could act on what it said"
+              ]
+            },
+            {
+              "icon": "layers",
+              "title": "One-Size-Fits-All Intelligence",
+              "items": [
+                "Generic feeds cover every industry and every threat, which means they're tuned to none",
+                "Your risk profile depends on your industry, your stack, and your actual attackers",
+                "Without that context, teams waste time chasing threats that were never aimed at them",
+                "Relevant intelligence takes real customization, not a bigger feed"
+              ]
+            }
+          ]
+        },
+        "solution": {
+          "id": "solution",
+          "badge": "The Solution",
+          "heading": "Cipher Zero Customized Threat Intelligence",
+          "lead": "A threat intelligence program built with your people and processes, not a generic feed with your name on the login page.",
+          "weHelpLabel": "We help you:",
+          "weHelp": [
+            "Get intelligence that's actually relevant to your industry, stack, and risk",
+            "Cut through noisy feeds so your team acts on signal, not volume",
+            "Build playbooks and deliverables tied to real intelligence requirements",
+            "Grow the program's maturity over time instead of buying a fixed package"
+          ],
+          "howItWorksLabel": "How the program is built",
+          "parts": [
+            {
+              "icon": "settings",
+              "title": "Customized Intel",
+              "text": "A threat intel program designed around your business, built with people and process, not just automated list lookups.",
+              "items": [
+                "Custom-designed around your industry, technology stack, and vulnerabilities",
+                "Deliverables and playbooks defined for each of your specific intelligence requirements",
+                "Built to reduce noise, not just add another feed to ignore"
+              ]
+            },
+            {
+              "icon": "trending-up",
+              "title": "Grow As You Mature",
+              "text": "We start with basic benchmarks and scale the program up as your security operations mature.",
+              "items": [
+                "We supply the initial benchmarks so you're not starting from zero",
+                "The program grows alongside your team's capability and capacity",
+                "Purpose-built, unified reporting that measures what actually matters to your company"
+              ]
+            },
+            {
+              "icon": "refresh-cw",
+              "title": "Continuous Integration",
+              "text": "Ongoing integration and automation into your information security program, not a static report that ages out.",
+              "items": [
+                "Continuously integrated and automated into your existing InfoSec workflow",
+                "Kept current as your environment and the threat landscape change",
+                "A living program, not a one-time deliverable"
+              ]
+            }
+          ]
+        },
+        "benefits": {
+          "id": "benefits",
+          "badge": "Key Benefits",
+          "heading": "What relevant threat intelligence changes",
+          "lead": "With Cipher Zero's Threat Intelligence program, you can:",
+          "items": [
+            { "icon": "compass", "text": "Get contextual understanding of the threats most likely to target your specific business" },
+            { "icon": "zap", "text": "Act on insights that are actually actionable, not another list to file away" },
+            { "icon": "filter", "text": "Cut through noise so your team focuses on what's relevant, not everything" },
+            { "icon": "shield", "text": "Move from reactive to proactive defense against the threats aimed at your industry" },
+            { "icon": "file-check", "text": "Support compliance requirements with documented, defensible intelligence practices" },
+            { "icon": "target", "text": "Make stronger strategic security decisions backed by intelligence tied to your real risk" }
+          ]
+        },
+        "resources": {
+          "id": "resources",
+          "badge": "Resources",
+          "heading": "Want to learn more?",
+          "description": "Check our Knowledge Hub for answers to common questions, or subscribe to our newsletter for ongoing security tips and updates.",
+          "primary": "Visit the Knowledge Hub",
+          "primaryHref": "/resources/knowledge-hub",
+          "secondary": "Subscribe to updates",
+          "secondaryHref": "/resources/newsletters"
+        },
+        "faq": {
+          "id": "faq",
+          "badge": "FAQ",
+          "heading": "Frequently asked questions",
+          "items": [
+            {
+              "question": "What makes threat intelligence \"actionable\" instead of just noise?",
+              "answer": "Actionable means your team can actually do something with it: verify it, act on it, tie it back to your environment. Most free or generic feeds fail here, they generate volume without the context or verification your team needs to trust the alert."
+            },
+            {
+              "question": "Why do machine-readable indicators of compromise (IOCs) lose value so quickly?",
+              "answer": "Attackers change infrastructure fast: IP addresses, domains, and file hashes often have a short shelf life. A feed that only hands you indicators without the people and process to interpret them is already behind by the time it updates."
+            },
+            {
+              "question": "How is a customized threat intel program different from a subscription feed?",
+              "answer": "A subscription feed gives you the same data as every other subscriber. A customized program is built around your industry, technology stack, and actual attack surface, so what reaches your team is relevant to threats actually targeting you, not everyone."
+            },
+            {
+              "question": "Can threat intelligence actually help with compliance?",
+              "answer": "Yes. Regulators increasingly expect documented, defensible security practices, the SEC's 2022 enforcement actions against financial firms are one example of how seriously that's taken. A structured intelligence program gives you a paper trail, not just a dashboard."
+            },
+            {
+              "question": "Does the program stay static once it's set up?",
+              "answer": "No. We start with basic benchmarks and grow the program as your security operations mature, with continuous integration into your existing InfoSec workflow so it doesn't go stale."
+            }
+          ]
+        },
+        "cta": {
+          "id": "contact",
+          "badge": "Get started",
+          "heading": "Ready to talk intelligently about threat intel?",
+          "description": "Tell us what industry you're in and what you're already running, we'll show you what a threat intelligence program built around your actual risk looks like.",
+          "button": "Get a free consultation"
+        }
+      },
+      "appSecurityDetail": {
+        "meta": {
+          "title": "Application Security — Cipher Zero",
+          "description": "Cipher Zero's Application Security: assessment, advisory, and remediation services that turn vulnerabilities into fixes, not just findings."
+        },
+        "hero": {
+          "badge": "App Security",
+          "titleLead": "Assessment. Advisory.",
+          "titleHighlight": "Remediation.",
+          "description": "Application security isn't a checkbox, it's an ongoing program. We help you identify vulnerabilities, build secure development practices, and fix what's actually exploitable before attackers find it first.",
+          "jumpLabels": ["Challenge", "Solution", "Benefits", "Resources", "FAQ", "Contact"]
+        },
+        "challenge": {
+          "id": "challenge",
+          "badge": "The Challenge",
+          "heading": "Most AppSec programs stall before they start",
+          "lead": "The application layer is where most attacks land, and most teams are overwhelmed before they even get a program off the ground.",
+          "cards": [
+            {
+              "icon": "target",
+              "title": "The Application Layer Is the Target",
+              "items": [
+                "OWASP reports that roughly 84% of cyberattacks target the application layer",
+                "70% of applications have at least one security flaw on their very first scan",
+                "About 90% of reported security incidents exploit already-known vulnerabilities",
+                "Yet only about 40% of firms actually have a budget set aside for AppSec"
+              ]
+            },
+            {
+              "icon": "puzzle",
+              "title": "Adoption and Integration Struggle",
+              "items": [
+                "New AppSec tools flood the market faster than teams can evaluate them",
+                "Getting developers to actually adopt secure practices is its own challenge",
+                "Tools that don't integrate into existing workflows get ignored",
+                "Without a clear starting point, programs stall before delivering value"
+              ]
+            },
+            {
+              "icon": "clock",
+              "title": "Release Pressure vs. Security",
+              "items": [
+                "Development teams are pushed to ship faster, not necessarily safer",
+                "Security review often gets treated as a bottleneck to route around",
+                "Open source dependencies bring risk that's easy to overlook under deadline pressure",
+                "Without the right process, security becomes the first casualty of a tight release"
+              ]
+            },
+            {
+              "icon": "filter",
+              "title": "Noise Without Prioritization",
+              "items": [
+                "Scanners generate long lists of findings with no sense of what actually matters",
+                "Teams without security expertise struggle to separate real risk from noise",
+                "A lack of security education leaves developers unsure how to fix what's flagged",
+                "Findings pile up instead of getting resolved"
+              ]
+            }
+          ]
+        },
+        "solution": {
+          "id": "solution",
+          "badge": "The Solution",
+          "heading": "Cipher Zero Application Security",
+          "lead": "Flexible application security built around your development cycle, whether you need a one-time scan or an ongoing program.",
+          "weHelpLabel": "We help you:",
+          "weHelp": [
+            "Find out where your applications are actually exploitable, not just theoretically vulnerable",
+            "Build secure coding practices your developers will actually adopt",
+            "Get vulnerabilities fixed, not just documented in a report nobody reads",
+            "Scale from a one-time scan to a full ongoing AppSec program as you're ready"
+          ],
+          "howItWorksLabel": "Three ways we help",
+          "parts": [
+            {
+              "icon": "search",
+              "title": "Assessment",
+              "text": "Application security assessments proactively uncover weaknesses and potential attack vectors before attackers find them.",
+              "items": [
+                "Uncover weaknesses across your web, mobile, and legacy applications",
+                "Fortify defenses based on what's actually exploitable, not a generic checklist",
+                "Scan open source dependencies for known, reported vulnerabilities"
+              ]
+            },
+            {
+              "icon": "graduation-cap",
+              "title": "Advisory",
+              "text": "Expert guidance on best practices and security strategy, so your team builds more secure applications from the ground up.",
+              "items": [
+                "Expert guidance tailored to your development lifecycle",
+                "Help your developers adopt secure coding practices they'll actually use",
+                "Build applications more securely from the ground up, not bolted on after"
+              ]
+            },
+            {
+              "icon": "wrench",
+              "title": "Remediation",
+              "text": "Swiftly resolving identified security issues, so findings turn into fixes, not a backlog.",
+              "items": [
+                "Outsourced remediation when your team doesn't have the bandwidth",
+                "Prioritized fixes based on what actually matters, not just what's loudest",
+                "Maintains the integrity and trustworthiness of the applications your business runs on"
+              ],
+              "note": "Available as a one-time AppSec scan or an ongoing, recurring service, whichever fits where you are today."
+            }
+          ]
+        },
+        "benefits": {
+          "id": "benefits",
+          "badge": "Key Benefits",
+          "heading": "What a real AppSec program changes",
+          "lead": "With Cipher Zero's Application Security services, you can:",
+          "items": [
+            { "icon": "user-check", "text": "Help developers actually adopt secure coding practices, not just tolerate them" },
+            { "icon": "zap", "text": "Move faster with security built in, instead of security slowing releases down" },
+            { "icon": "search-code", "text": "Scan open source code for known vulnerabilities before they ship" },
+            { "icon": "filter", "text": "Find what actually matters instead of drowning in scanner noise" },
+            { "icon": "wrench", "text": "Outsource remediation when your team doesn't have the bandwidth to fix everything" },
+            { "icon": "shield-check", "text": "Stop doing the bare minimum and build a program that actually holds up" }
+          ]
+        },
+        "resources": {
+          "id": "resources",
+          "badge": "Resources",
+          "heading": "Want to learn more?",
+          "description": "Check our Knowledge Hub for answers to common questions, or subscribe to our newsletter for ongoing security tips and updates.",
+          "primary": "Visit the Knowledge Hub",
+          "primaryHref": "/resources/knowledge-hub",
+          "secondary": "Subscribe to updates",
+          "secondaryHref": "/resources/newsletters"
+        },
+        "faq": {
+          "id": "faq",
+          "badge": "FAQ",
+          "heading": "Frequently asked questions",
+          "items": [
+            {
+              "question": "Do we need a full AppSec program, or just a one-time scan?",
+              "answer": "That depends on where you are today. If you're just getting started, a one-time AppSec scan is a reasonable way to see where you stand. If you're shipping code regularly, an ongoing program, recurring scans, remediation, and advisory, actually keeps pace with your release cycle. We'll help you figure out which fits, not push you toward whichever is easier for us to sell."
+            },
+            {
+              "question": "How much of the application layer is actually at risk?",
+              "answer": "More than most teams expect. Industry research puts roughly 84% of cyberattacks at the application layer, and about 70% of applications have at least one flaw on their very first scan. Most reported incidents exploit vulnerabilities that were already known, not novel zero-days."
+            },
+            {
+              "question": "Will this slow down our release cycle?",
+              "answer": "Not if it's built in correctly. The goal is faster, more confident releases, not a security team playing gatekeeper. We work advisory guidance and remediation into your existing workflow instead of bolting on a separate review stage that becomes a bottleneck."
+            },
+            {
+              "question": "Can you scan our open source dependencies too?",
+              "answer": "Yes. Open source risk is one of the most overlooked parts of application security since it's easy to assume someone else already checked it. We scan dependencies for known vulnerabilities as part of assessment."
+            },
+            {
+              "question": "What happens after you find vulnerabilities, do we have to fix them ourselves?",
+              "answer": "Not necessarily. We offer remediation as part of the program, so findings turn into fixes instead of a report that sits in someone's inbox. If your team wants to handle fixes internally, we'll prioritize what actually matters so you're not chasing noise."
+            }
+          ]
+        },
+        "cta": {
+          "id": "contact",
+          "badge": "Get started",
+          "heading": "Not sure if you need a checkbox or an AppSec program?",
+          "description": "Tell us what you're running today, whether it's a modern stack or legacy applications, and we'll help you figure out where to start.",
+          "button": "Get a free consultation"
+        }
+      },
+      "usersDetail": {
+        "meta": {
+          "title": "User Security Services — Cipher Zero",
+          "description": "Cipher Zero's User Services: managed endpoint protection, email security, identity management, and security training built around how your team actually works."
+        },
+        "hero": {
+          "badge": "Users",
+          "titleLead": "Your biggest asset is also",
+          "titleHighlight": "your biggest risk",
+          "description": "Firewalls don't click phishing links. People do. We protect the humans in your organization with the same seriousness we bring to your servers.",
+          "jumpLabels": ["Challenge", "Solution", "Benefits", "Resources", "FAQ", "Contact"]
+        },
+        "challenge": {
+          "id": "challenge",
+          "badge": "The Challenge",
+          "heading": "Users are the weakest link, and that's just human",
+          "lead": "Not because your team is careless, but because people are curious, busy, and trusting by nature, exactly what attackers count on.",
+          "cards": [
+            {
+              "icon": "key-round",
+              "title": "Weak Passwords, Wide-Open Doors",
+              "items": [
+                "\"123456\" and \"password\" are still among the most common passwords in use",
+                "A weak password turns a locked account into an open one",
+                "Password reuse means one breach can compromise several accounts at once",
+                "A strong password policy alone isn't enough without enforcement"
+              ]
+            },
+            {
+              "icon": "wifi",
+              "title": "Public Wi-Fi and Unsecured Networks",
+              "items": [
+                "Free Wi-Fi at coffee shops and airports is convenient, and often unsecured",
+                "Traffic on an open network can be intercepted by anyone nearby",
+                "Most users connect without a second thought about what's listening",
+                "One risky connection can expose credentials for every account used on it"
+              ]
+            },
+            {
+              "icon": "mail-warning",
+              "title": "Phishing and \"Click First, Think Later\"",
+              "items": [
+                "Curiosity plus a convincing subject line is all it takes",
+                "Suspicious links and unexpected attachments get opened more often than they should",
+                "Oversharing on social media gives attackers the details to make phishing convincing",
+                "One click can hand over credentials or drop malware onto the network"
+              ]
+            },
+            {
+              "icon": "shield-off",
+              "title": "Skipped Updates and Skipped Training",
+              "items": [
+                "Outdated, unpatched software is an open invitation to known exploits",
+                "Security awareness training gets skipped by users confident they don't need it",
+                "A joint Stanford University and Tessian study found 88% of data breaches trace back to employee mistakes",
+                "Confidence isn't the same as preparedness"
+              ]
+            }
+          ]
+        },
+        "solution": {
+          "id": "solution",
+          "badge": "The Solution",
+          "heading": "Cipher Zero Comprehensive User Services",
+          "lead": "We protect your people the same way we protect your infrastructure, with real tools and real training, not just a policy document.",
+          "weHelpLabel": "We help you:",
+          "weHelp": [
+            "Protect every endpoint your team actually uses, not just the ones IT knows about",
+            "Cut phishing risk with email security and training that actually sticks",
+            "Give users exactly the access they need through identity and access management, no more and no less",
+            "Turn your team from your biggest risk into your first line of defense"
+          ],
+          "howItWorksLabel": "How we protect your people",
+          "parts": [
+            {
+              "icon": "shield-check",
+              "title": "Managed Endpoint Detection & Response",
+              "text": "Proactive threat hunting and real monitoring on every endpoint, not just alerts nobody has time to review.",
+              "items": [
+                "Works with a vendor of your choosing or ours, whichever fits your environment",
+                "Proactive threat hunting, not just automated alerts",
+                "Real monitoring behind every endpoint your team uses"
+              ]
+            },
+            {
+              "icon": "mail-check",
+              "title": "Managed Email Security",
+              "text": "Email is still the most common way attackers reach your people. We handle it end to end.",
+              "items": [
+                "Filtering, monitoring, and response handled for you",
+                "Reduces the phishing emails that ever reach an inbox in the first place",
+                "One less thing your team has to manage on top of everything else"
+              ]
+            },
+            {
+              "icon": "graduation-cap",
+              "title": "End User Security Education",
+              "text": "Training that actually changes behavior, not a once-a-year video nobody remembers.",
+              "items": [
+                "Phishing basics and how to spot a suspicious email before clicking",
+                "Safe email practices built into how your team actually works",
+                "Clear reporting procedures so a mistake gets caught, not covered up"
+              ],
+              "note": "We also offer Managed Identity and Access Management (IAM) to keep user access sized correctly, no more, no less."
+            }
+          ]
+        },
+        "benefits": {
+          "id": "benefits",
+          "badge": "Key Benefits",
+          "heading": "What protecting your users actually changes",
+          "lead": "With Cipher Zero's User Services, you can:",
+          "items": [
+            { "icon": "shield-check", "text": "Reduce the human-error incidents that cause the majority of data breaches" },
+            { "icon": "mail-check", "text": "Cut down on phishing emails that ever reach an inbox in the first place" },
+            { "icon": "key", "text": "Keep user access sized correctly with proper identity and access management" },
+            { "icon": "graduation-cap", "text": "Build security awareness that actually changes behavior, not just checks a compliance box" },
+            { "icon": "laptop", "text": "Protect every endpoint your team uses, whether it's company-issued or not" },
+            { "icon": "compass", "text": "Work with the tools you already have, or let us supply best-of-breed options" }
+          ]
+        },
+        "resources": {
+          "id": "resources",
+          "badge": "Resources",
+          "heading": "Want to learn more?",
+          "description": "Check our Knowledge Hub for answers to common questions, or subscribe to our newsletter for ongoing security tips and updates.",
+          "primary": "Visit the Knowledge Hub",
+          "primaryHref": "/resources/knowledge-hub",
+          "secondary": "Subscribe to updates",
+          "secondaryHref": "/resources/newsletters"
+        },
+        "faq": {
+          "id": "faq",
+          "badge": "FAQ",
+          "heading": "Frequently asked questions",
+          "items": [
+            {
+              "question": "Is user security training actually effective, or just a compliance checkbox?",
+              "answer": "It's only effective if it changes behavior, which is exactly what we build it for. Generic annual training that nobody remembers doesn't move the needle. We focus on the basics that matter: recognizing phishing, safe email practices, and clear reporting procedures your team will actually use."
+            },
+            {
+              "question": "Why does user behavior matter so much if we already have good security tools?",
+              "answer": "Because tools can't catch a mistake a human hasn't made yet. A joint Stanford University and Tessian study found that 88% of data breach incidents trace back to employee mistakes. The best technology in the world doesn't help if someone hands over a password to a convincing phishing email."
+            },
+            {
+              "question": "Do we have to replace our existing email or identity tools?",
+              "answer": "No. We're happy to work with what you already have in place, or supply best-of-breed tools if you'd rather we handle that too. IT security isn't one-size-fits-all, especially when it comes to your people."
+            },
+            {
+              "question": "What's included in Managed Identity and Access Management?",
+              "answer": "We streamline access management so your users get exactly the access they need for their role, no more, no less. That reduces the risk of an over-privileged account becoming a bigger problem if it's ever compromised."
+            },
+            {
+              "question": "Can you help us secure devices we don't officially manage, like personal laptops or public Wi-Fi use?",
+              "answer": "We can extend endpoint detection and response coverage to the devices your team actually uses, and pair it with training on real risks like public Wi-Fi, so the gap between \"managed\" and \"actually used\" gets smaller."
+            }
+          ]
+        },
+        "cta": {
+          "id": "contact",
+          "badge": "Get started",
+          "heading": "Ready to talk about your users?",
+          "description": "Tell us what you already have in place; we'll help you figure out where the real gaps are, and get you peace of mind.",
+          "button": "Get a free consultation"
+        }
+      },
+      "strategyDetail": {
+        "meta": {
+          "title": "Cybersecurity Strategy — Cipher Zero",
+          "description": "Cipher Zero's cybersecurity strategy services: Cyber Health Plans, Virtual CISO guidance, and security maturity assessments built around your actual risk."
+        },
+        "hero": {
+          "badge": "Strategy",
+          "titleLead": "Buying more tools isn't a strategy —",
+          "titleHighlight": "having a plan is",
+          "description": "A strong cybersecurity strategy is proactive, not reactive. We help you build a roadmap grounded in your actual risk, then track it over time instead of chasing whatever's newest.",
+          "jumpLabels": ["Challenge", "Solution", "Benefits", "Resources", "FAQ", "Contact"]
+        },
+        "challenge": {
+          "id": "challenge",
+          "badge": "The Challenge",
+          "heading": "Tool sprawl isn't a strategy",
+          "lead": "Most businesses don't lack security tools — they lack a plan tying those tools together.",
+          "cards": [
+            {
+              "icon": "layers",
+              "title": "Too Many Tools, No Coordination",
+              "items": [
+                "Disparate point solutions rarely integrate cleanly with each other",
+                "Each new tool adds its own compatibility issues and blind spots",
+                "More products mean more to manage, not necessarily more protection",
+                "Coverage gaps hide in the space between tools nobody's coordinating"
+              ]
+            },
+            {
+              "icon": "dollar-sign",
+              "title": "Spend Without a Clear Return",
+              "items": [
+                "Security budgets grow year over year with no clear measure of what improved",
+                "Licensing costs pile up across overlapping products",
+                "Nobody can say which investment actually reduced risk",
+                "Without a roadmap, spending decisions default to whatever's newest"
+              ]
+            },
+            {
+              "icon": "compass",
+              "title": "No Way to Track Progress",
+              "items": [
+                "Without a baseline, there's no way to know if your posture is improving",
+                "Maturity gets assessed informally, if at all",
+                "Compliance and regulatory requirements get handled reactively, not planned for",
+                "Leadership can see the latest incident, but not the trend line behind it"
+              ]
+            },
+            {
+              "icon": "user",
+              "title": "No Executive-Level Security Voice",
+              "items": [
+                "Growing businesses rarely have budget for a full-time CISO",
+                "Without executive-level security leadership, strategy defaults to IT triage",
+                "Board and leadership conversations about risk happen without expert input",
+                "Decisions get made by whoever's available, not whoever's qualified"
+              ]
+            }
+          ]
+        },
+        "solution": {
+          "id": "solution",
+          "badge": "The Solution",
+          "heading": "Cipher Zero Cybersecurity Strategy",
+          "lead": "A roadmap built around your actual risk, reviewed regularly instead of set once and forgotten.",
+          "weHelpLabel": "We help you:",
+          "weHelp": [
+            "Build a cybersecurity roadmap grounded in your actual risk profile",
+            "Track maturity over time instead of guessing whether you're improving",
+            "Get executive-level security guidance without a full-time hire",
+            "Consolidate tools and spend around a coordinated plan, not scattered purchases"
+          ],
+          "howItWorksLabel": "Three ways we help you plan",
+          "parts": [
+            {
+              "icon": "heart-pulse",
+              "title": "Cyber Health Plan",
+              "text": "Just like your own health depends on regular check-ups, not a single physical, your cybersecurity depends on ongoing attention, not a one-time report that goes stale. Our Cyber Health Plan is a continuous, scalable portfolio of assessments and safeguards built around your business.",
+              "items": [
+                "Cybersecurity assessments that gauge whether your safeguards actually hold up against evolving threats",
+                "Strategic guidance on policies, incident response plans, and employee security awareness training",
+                "Continuous check-ups, not a single point-in-time assessment, tested against the latest attack methods",
+                "A plan you can scale up or down as your business grows, with predictable, manageable costs"
+              ],
+              "note": "Packages scale from a lighter starting tier up to full coverage, so you only pay for what your risk actually calls for."
+            },
+            {
+              "icon": "user-cog",
+              "title": "Virtual CISO (vCISO)",
+              "text": "A dedicated security executive without the cost, benefits, and onboarding time of a full-time hire, and without waiting out the cybersecurity skills gap to find one.",
+              "items": [
+                "Strategic direction so cybersecurity stops being fragmented and reactive",
+                "Risk management, governance, and policy leadership across your organization",
+                "Compliance guidance to keep pace with regulations, without a dedicated in-house team",
+                "A structured incident response plan in place before you need one, not scrambled together after"
+              ],
+              "note": "Best for businesses that need a security voice at the leadership table, without hiring a full-time executive."
+            },
+            {
+              "icon": "gauge",
+              "title": "Security Maturity Assessment",
+              "text": "Most security gaps aren't about missing tools, they're shelfware: tools you already bought that were never fully deployed. It's like paying for a top-notch alarm system and leaving the front door unlocked.",
+              "items": [
+                "An assessment of your current practices and existing tools, not just a checklist review",
+                "Tailored improvement recommendations instead of generic best-practice advice",
+                "A roadmap with clear steps to close gaps and stop paying for tools nobody's using",
+                "Regular reviews so tools stay integrated and in active use, not purchased and forgotten"
+              ],
+              "note": "Best for businesses that suspect they're already paying for security they aren't actually getting."
+            }
+          ]
+        },
+        "benefits": {
+          "id": "benefits",
+          "badge": "Key Benefits",
+          "heading": "What a real strategy changes",
+          "lead": "With Cipher Zero's cybersecurity strategy services, you can:",
+          "items": [
+            { "icon": "layers", "text": "Reduce complexity by coordinating tools around a plan instead of buying piecemeal" },
+            { "icon": "dollar-sign", "text": "Manage security costs effectively instead of watching spend climb with no clear return" },
+            { "icon": "compass", "text": "Track your security maturity over time with a clear baseline to measure against" },
+            { "icon": "user-cog", "text": "Get executive-level security guidance without hiring a full-time CISO" },
+            { "icon": "shield-check", "text": "Build a coordinated response to incidents instead of a scramble across disconnected tools" }
+          ]
+        },
+        "resources": {
+          "id": "resources",
+          "badge": "Resources",
+          "heading": "Want to learn more?",
+          "description": "Check our Knowledge Hub for answers to common questions, or subscribe to our newsletter for ongoing security tips and updates.",
+          "primary": "Visit the Knowledge Hub",
+          "primaryHref": "/resources/knowledge-hub",
+          "secondary": "Subscribe to updates",
+          "secondaryHref": "/resources/newsletters"
+        },
+        "faq": {
+          "id": "faq",
+          "badge": "FAQ",
+          "heading": "Frequently asked questions",
+          "items": [
+            {
+              "question": "What does a cybersecurity strategy actually include?",
+              "answer": "It covers your policies, procedures, and roadmap for reducing risk, not just the tools you buy. That includes a maturity baseline, a prioritized plan for closing gaps, and a way to track whether things are actually improving over time."
+            },
+            {
+              "question": "What's the difference between a Cyber Health Plan and a one-time security assessment?",
+              "answer": "A one-time assessment gives you a snapshot of where things stand today, and nothing more. A Cyber Health Plan is ongoing: regular check-ups, policy reviews, phishing simulations, and vulnerability scans on a set cadence, scaled to a package that fits your risk and budget. Think of it the way you'd think about preventive healthcare versus a single check-up — consistent attention catches problems before they become incidents."
+            },
+            {
+              "question": "What does a Virtual CISO (vCISO) actually do?",
+              "answer": "A vCISO fills the gap a missing security executive leaves behind: strategic direction, risk management, governance, and compliance guidance, plus a structured incident response plan you're not improvising during an actual breach. You get that leadership without the cost, benefits, and onboarding time of a full-time hire, or the wait to find one in a tight talent market."
+            },
+            {
+              "question": "How do you measure security maturity?",
+              "answer": "A lot of \"maturity\" problems are actually shelfware problems: security tools you already bought that were never fully deployed or integrated. We assess what's actually running versus what's sitting unused, benchmark that against a baseline, and track progress from there instead of relying on gut feel about whether things are getting better."
+            },
+            {
+              "question": "Do we need to replace our existing tools to build a strategy?",
+              "answer": "Usually not. Strategy work is about coordinating what you already have and closing the real gaps, not starting over. We'll tell you honestly if something genuinely needs replacing, but that's the exception, not the default recommendation."
+            },
+            {
+              "question": "Is this only for larger organizations?",
+              "answer": "No, it's actually most valuable for growing businesses that don't have a dedicated security leader yet. That's exactly the gap a Cyber Health Plan and vCISO engagement are built to fill."
+            }
+          ]
+        },
+        "cta": {
+          "id": "contact",
+          "badge": "Get started",
+          "heading": "Ready to be strategic about security?",
+          "description": "Tell us what tools and policies you have today, and where the gaps are. We'll help you build a roadmap instead of another point solution.",
           "button": "Get a free consultation"
         }
       },

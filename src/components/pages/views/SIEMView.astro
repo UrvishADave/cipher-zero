@@ -1,0 +1,407 @@
+---
+/**
+ * SIEMView — the "What We Do / Cybersecurity / SIEM" deep-dive page body
+ * (`/what-we-do/cybersecurity/siem`).
+ *
+ * Reached via the "Learn more" link on the SIEM card of the Cybersecurity
+ * page. Same dedicated, richer template as SecOps/MDR: hero jump nav
+ * (Challenge, Solution, Benefits, Resources, FAQ, Contact) over six sections.
+ * Copy is read from `pages.whatWeDo.siemDetail.*` via `t()` / `tData()`.
+ */
+import PageLayout from '@/layouts/PageLayout.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import Card from '@/components/ui/data-display/Card/Card.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import { Hero } from '@/components/hero';
+import LetterGlitchBand from '@/components/patterns/LetterGlitchBand.astro';
+import { t, tData, defaultLocale, localizedPath } from '@/i18n';
+
+interface Props {
+  /** Locale whose copy this page renders. Defaults to the site default. */
+  locale?: string;
+}
+
+interface ChallengeCard {
+  icon: string;
+  title: string;
+  items: string[];
+}
+interface SolutionPart {
+  icon: string;
+  title: string;
+  text: string;
+  items: string[];
+  note?: string;
+}
+interface BenefitItem {
+  icon: string;
+  text: string;
+}
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+const { locale = defaultLocale } = Astro.props;
+
+const hero = tData<{ badge: string; titleLead: string; titleHighlight: string; description: string; jumpLabels: string[] }>(
+  'pages.whatWeDo.siemDetail.hero',
+  locale
+)!;
+const challenge = tData<{ id: string; badge: string; heading: string; lead: string; cards: ChallengeCard[] }>(
+  'pages.whatWeDo.siemDetail.challenge',
+  locale
+)!;
+const solution = tData<{
+  id: string;
+  badge: string;
+  heading: string;
+  lead: string;
+  weHelpLabel: string;
+  weHelp: string[];
+  howItWorksLabel: string;
+  parts: SolutionPart[];
+}>('pages.whatWeDo.siemDetail.solution', locale)!;
+const benefits = tData<{ id: string; badge: string; heading: string; lead: string; items: BenefitItem[] }>(
+  'pages.whatWeDo.siemDetail.benefits',
+  locale
+)!;
+const resources = tData<{ id: string; badge: string; heading: string; description: string; primary: string; primaryHref: string; secondary: string; secondaryHref: string }>(
+  'pages.whatWeDo.siemDetail.resources',
+  locale
+)!;
+const faq = tData<{ id: string; badge: string; heading: string; items: FaqItem[] }>(
+  'pages.whatWeDo.siemDetail.faq',
+  locale
+)!;
+const cta = tData<{ id: string; badge: string; heading: string; description: string; button: string }>(
+  'pages.whatWeDo.siemDetail.cta',
+  locale
+)!;
+
+const contactUrl = localizedPath('/contact', locale);
+const cybersecurityUrl = localizedPath('/what-we-do/cybersecurity', locale);
+const jumpIds = [challenge.id, solution.id, benefits.id, resources.id, faq.id, cta.id];
+---
+<PageLayout
+  title={t('pages.whatWeDo.siemDetail.meta.title', locale)}
+  description={t('pages.whatWeDo.siemDetail.meta.description', locale)}
+  footerBackground="secondary"
+>
+  <Hero layout="centered" size="sm" class="isolate siem-hero" showHeroHalo>
+    <Badge slot="badge" variant="brand" pill>
+      <Icon name="activity" size="sm" />
+      {hero.badge}
+    </Badge>
+    <h1 slot="title">
+      <span class="text-foreground">{hero.titleLead}</span><br />
+      <span class="text-brand-500">{hero.titleHighlight}</span>
+    </h1>
+
+    <p slot="description">
+      {hero.description}
+    </p>
+
+    <Fragment slot="actions">
+      {jumpIds.map((id, i) => (
+        <Button size="sm" href={`#${id}`} variant="outline">
+          {hero.jumpLabels[i]}
+          <Icon name="arrow-down" size="sm" class="hero-jump-arrow" />
+        </Button>
+      ))}
+    </Fragment>
+  </Hero>
+
+  <!-- Challenge -->
+  <section id={challenge.id} class="py-[var(--space-section-md)] bg-background-secondary border-t border-border">
+    <div class="mx-auto max-w-6xl px-6 flex flex-col gap-8">
+      <div class="flex flex-col items-center gap-4 text-center" data-reveal>
+        <div class="flex flex-col items-center gap-6">
+          <Badge variant="brand" pill>{challenge.badge}</Badge>
+          <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground text-balance">
+            {challenge.heading}
+          </h2>
+        </div>
+        <p class="text-lg text-foreground-muted max-w-2xl mx-auto text-balance">
+          {challenge.lead}
+        </p>
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2">
+        {challenge.cards.map((card, i) => (
+          <Card data-reveal data-reveal-delay={i % 2 || undefined}>
+            <div class="flex items-center gap-3 pb-4 mb-4 border-b border-border">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500/20 to-brand-500/5 flex items-center justify-center text-brand-500 shrink-0">
+                <Icon name={card.icon} size="sm" />
+              </div>
+              <h3 class="font-display text-base font-semibold text-foreground">{card.title}</h3>
+            </div>
+            <ul class="flex flex-col gap-2">
+              {card.items.map((item) => (
+                <li class="flex items-start gap-2 text-sm text-foreground-muted leading-relaxed">
+                  <Icon name="minus" size="sm" class="text-brand-500 shrink-0 mt-1" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Solution -->
+  <section id={solution.id} class="py-[var(--space-section-md)] bg-background border-t border-border">
+    <div class="mx-auto max-w-6xl px-6 flex flex-col gap-8">
+      <div class="flex flex-col items-center gap-4 text-center" data-reveal>
+        <div class="flex flex-col items-center gap-6">
+          <Badge variant="brand" pill>{solution.badge}</Badge>
+          <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground text-balance">
+            {solution.heading}
+          </h2>
+        </div>
+        <p class="text-lg text-foreground-muted max-w-2xl mx-auto text-balance">
+          {solution.lead}
+        </p>
+      </div>
+
+      <Card variant="elevated" padding="lg" class="mx-auto max-w-2xl w-full" data-reveal data-reveal-ease="smooth">
+        <h3 class="font-display text-base font-semibold text-foreground mb-3">{solution.weHelpLabel}</h3>
+        <ul class="flex flex-col gap-2">
+          {solution.weHelp.map((item) => (
+            <li class="flex items-start gap-2 text-sm text-foreground-muted leading-relaxed">
+              <Icon name="check" size="sm" class="text-brand-500 shrink-0 mt-1" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </Card>
+
+      <h3 class="font-display text-2xl font-bold text-foreground text-center mt-4" data-reveal>
+        {solution.howItWorksLabel}
+      </h3>
+
+      <div class="grid gap-6 lg:grid-cols-3">
+        {solution.parts.map((part, i) => (
+          <Card class="flex flex-col" data-reveal data-reveal-delay={i || undefined}>
+            <div class="flex items-center gap-3 pb-4 mb-4 border-b border-border">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500/20 to-brand-500/5 flex items-center justify-center text-brand-500 shrink-0">
+                <Icon name={part.icon} size="sm" />
+              </div>
+              <h4 class="font-display text-base font-semibold text-foreground">{part.title}</h4>
+            </div>
+            <p class="text-sm text-foreground-muted leading-relaxed mb-3">{part.text}</p>
+            <ul class="flex flex-col gap-2 mb-3">
+              {part.items.map((item) => (
+                <li class="flex items-start gap-2 text-sm text-foreground-muted leading-relaxed">
+                  <Icon name="check" size="sm" class="text-brand-500 shrink-0 mt-1" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            {part.note && (
+              <p class="text-sm font-medium text-foreground italic mt-auto pt-3 border-t border-border">{part.note}</p>
+            )}
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section id={benefits.id} class="py-[var(--space-section-md)] bg-background-secondary border-t border-border">
+    <div class="mx-auto max-w-4xl px-6 flex flex-col gap-8">
+      <div class="flex flex-col items-center gap-4 text-center" data-reveal>
+        <div class="flex flex-col items-center gap-6">
+          <Badge variant="brand" pill>{benefits.badge}</Badge>
+          <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground text-balance">
+            {benefits.heading}
+          </h2>
+        </div>
+        <p class="text-lg text-foreground-muted max-w-2xl mx-auto text-balance">
+          {benefits.lead}
+        </p>
+      </div>
+
+      <Card variant="elevated" padding="lg" data-reveal data-reveal-ease="smooth">
+        <ul class="grid gap-4 sm:grid-cols-2">
+          {benefits.items.map((item) => (
+            <li class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-brand-500/20 to-brand-500/5 flex items-center justify-center text-brand-500 shrink-0">
+                <Icon name={item.icon} size="sm" />
+              </div>
+              <p class="text-sm text-foreground-muted leading-relaxed pt-1.5">{item.text}</p>
+            </li>
+          ))}
+        </ul>
+      </Card>
+    </div>
+  </section>
+
+  <!-- Resources -->
+  <section id={resources.id} class="py-[var(--space-section-md)] bg-background border-t border-border">
+    <div class="mx-auto max-w-2xl px-6 flex flex-col items-center gap-4 text-center" data-reveal data-reveal-ease="smooth">
+      <Badge variant="brand" pill>{resources.badge}</Badge>
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground text-balance">
+        {resources.heading}
+      </h2>
+      <p class="text-lg text-foreground-muted leading-relaxed">
+        {resources.description}
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center mt-2">
+        <Button variant="outline" href={localizedPath(resources.primaryHref, locale)}>
+          {resources.primary}
+          <Icon name="arrow-right" size="sm" />
+        </Button>
+        <Button variant="outline" href={localizedPath(resources.secondaryHref, locale)}>
+          {resources.secondary}
+          <Icon name="arrow-right" size="sm" />
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id={faq.id} class="py-[var(--space-section-md)] bg-background-secondary border-t border-border">
+    <div class="mx-auto max-w-4xl px-6 flex flex-col gap-8">
+      <div class="flex flex-col items-center gap-4 text-center" data-reveal>
+        <Badge variant="brand" pill>{faq.badge}</Badge>
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground text-balance">
+          {faq.heading}
+        </h2>
+      </div>
+
+      <Card variant="elevated" padding="lg" data-reveal data-reveal-ease="smooth">
+        {faq.items.map((item) => (
+          <details class="border-b border-border last:border-0" name="siem-faq">
+            <summary class="flex w-full items-center justify-between text-sm py-4 text-left font-medium text-foreground transition-colors hover:text-foreground-secondary cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+              {item.question}
+              <Icon name="chevron-down" size="sm" class="faq-icon shrink-0 text-foreground-muted transition-transform duration-200" />
+            </summary>
+            <p class="pb-4 text-sm text-foreground-muted leading-relaxed">{item.answer}</p>
+          </details>
+        ))}
+      </Card>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id={cta.id} class="relative z-10 py-[var(--space-section-md)] bg-background border-t border-border">
+    <!-- Mobile: flat section, no card -->
+    <div class="glitch:hidden mx-auto max-w-2xl px-6 text-center" data-reveal>
+      <Badge variant="brand" pill class="mb-6">{cta.badge}</Badge>
+      <h2 class="font-display text-4xl font-bold text-foreground mb-4 text-balance">
+        {cta.heading}
+      </h2>
+      <p class="text-lg text-foreground-muted mb-8 text-balance">
+        {cta.description}
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <Button size="lg" href={contactUrl} class="cta-btn-brand">
+          {cta.button}
+          <Icon name="arrow-right" size="sm" />
+        </Button>
+        <Button size="lg" variant="outline" href={cybersecurityUrl}>
+          {t('pages.whatWeDo.backToOverview', locale)}
+          <Icon name="arrow-right" size="sm" />
+        </Button>
+      </div>
+    </div>
+
+    <!-- Desktop: contained LetterGlitch band with glass card -->
+    <LetterGlitchBand>
+      <h2 class="font-display text-4xl font-bold text-foreground mb-4 text-balance">
+        {cta.heading}
+      </h2>
+      <p class="text-lg text-foreground-muted mb-8 text-balance">
+        {cta.description}
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <Button size="lg" href={contactUrl} class="hero-btn-brand">
+          {cta.button}
+          <Icon name="arrow-right" size="sm" />
+        </Button>
+        <Button size="lg" variant="outline" href={cybersecurityUrl}>
+          {t('pages.whatWeDo.backToOverview', locale)}
+          <Icon name="arrow-right" size="sm" />
+        </Button>
+      </div>
+    </LetterGlitchBand>
+  </section>
+</PageLayout>
+
+<style is:global>
+  .siem-hero .hero-jump-arrow {
+    animation: hero-jump-arrow-bounce 1.8s ease-in-out infinite;
+  }
+  @keyframes hero-jump-arrow-bounce {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(4px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .siem-hero .hero-jump-arrow { animation: none; }
+  }
+
+  html { scroll-padding-top: 4rem; }
+  @media (max-height: 600px) { html { scroll-padding-top: 4rem; } }
+  @media (min-width: 1024px) { html { scroll-padding-top: 4rem; } }
+
+  .reveal-instant[data-reveal],
+  .reveal-instant [data-reveal],
+  .reveal-instant[data-reveal-children] > *,
+  .reveal-instant [data-reveal-children] > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  details[open] > summary .faq-icon {
+    transform: rotate(180deg);
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    function initSIEMHeroJump() {
+      const hero = document.querySelector('.siem-hero');
+      if (!hero) return;
+      const buttons = hero.querySelectorAll('a[href^="#"]');
+      if (!buttons.length) return;
+
+      function revealUpToAndIncluding(target) {
+        const reveals = document.querySelectorAll('[data-reveal], [data-reveal-children]');
+        Array.prototype.forEach.call(reveals, function (el) {
+          const targetFollowsEl =
+            el.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING;
+          if (el === target || target.contains(el) || targetFollowsEl) {
+            el.classList.add('reveal-instant', 'is-visible');
+          }
+        });
+      }
+
+      const targetIds = [];
+      Array.prototype.forEach.call(buttons, function (btn) {
+        const hash = btn.getAttribute('href');
+        const id = hash ? hash.slice(1) : '';
+        if (id) targetIds.push(id);
+        btn.addEventListener('click', function () {
+          const target = id && document.getElementById(id);
+          if (target) revealUpToAndIncluding(target);
+        });
+      });
+
+      const initialId = location.hash ? location.hash.slice(1) : '';
+      if (initialId && targetIds.indexOf(initialId) !== -1) {
+        const target = document.getElementById(initialId);
+        if (target) revealUpToAndIncluding(target);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initSIEMHeroJump);
+    } else {
+      initSIEMHeroJump();
+    }
+  })();
+</script>
