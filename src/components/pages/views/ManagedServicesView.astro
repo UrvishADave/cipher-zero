@@ -1,0 +1,146 @@
+---
+/**
+ * ManagedServicesView — the "What We Do / Managed Services" page body
+ * (`/what-we-do/managed-services`).
+ *
+ * Unlike the other "What We Do" pages (which share `ServiceDetailView`),
+ * Managed Services gets its own dedicated template: a centered card grid of
+ * service areas (24x7 MSP, Long-Term Care IT, IBM Power Systems, Help Desk,
+ * ERP Managed Services, Device as a Service), each with an icon, tagline,
+ * description, and a "Find out More" link to its own detail page.
+ * Copy is read from `pages.whatWeDo.managedServices.*` via `t()` / `tData()`.
+ */
+import PageLayout from '@/layouts/PageLayout.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import Card from '@/components/ui/data-display/Card/Card.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import { Hero } from '@/components/hero';
+import LetterGlitchBand from '@/components/patterns/LetterGlitchBand.astro';
+import { t, tData, defaultLocale, localizedPath } from '@/i18n';
+
+interface Props {
+  /** Locale whose copy this page renders. Defaults to the site default. */
+  locale?: string;
+}
+
+interface Area {
+  id: string;
+  icon: string;
+  title: string;
+  tagline: string;
+  description: string;
+  detailHref: string;
+}
+
+const { locale = defaultLocale } = Astro.props;
+
+const hero = tData<{ badge: string; titleLead: string; titleHighlight: string; description: string }>(
+  'pages.whatWeDo.managedServices.hero',
+  locale
+)!;
+const overview = tData<{ heading: string; paragraphs: string[] }>(
+  'pages.whatWeDo.managedServices.overview',
+  locale
+)!;
+const areasLabel = t('pages.whatWeDo.managedServices.areasLabel', locale);
+const learnMoreLabel = t('pages.whatWeDo.managedServices.learnMoreLabel', locale);
+const areas = tData<Area[]>('pages.whatWeDo.managedServices.areas', locale)!;
+const cta = tData<{ badge: string; heading: string; description: string; button: string }>(
+  'pages.whatWeDo.managedServices.cta',
+  locale
+)!;
+
+const contactUrl = localizedPath('/contact', locale);
+---
+<PageLayout
+  title={t('pages.whatWeDo.managedServices.meta.title', locale)}
+  description={t('pages.whatWeDo.managedServices.meta.description', locale)}
+  footerBackground="secondary"
+>
+  <Hero layout="centered" size="sm" class="isolate" showHeroHalo>
+    <Badge slot="badge" variant="brand" pill>
+      <Icon name="headset" size="sm" />
+      {hero.badge}
+    </Badge>
+    <h1 slot="title">
+      <span class="text-foreground">{hero.titleLead}</span><br />
+      <span class="text-brand-500">{hero.titleHighlight}</span>
+    </h1>
+
+    <p slot="description">
+      {hero.description}
+    </p>
+  </Hero>
+
+  <!-- Overview -->
+  <section class="py-[var(--space-section-md)] bg-background-secondary border-t border-border">
+    <div class="mx-auto max-w-3xl px-6 flex flex-col items-center gap-4 text-center" data-reveal data-reveal-ease="smooth">
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground text-balance">
+        {overview.heading}
+      </h2>
+      {overview.paragraphs.map((paragraph) => (
+        <p class="text-lg text-foreground-muted leading-relaxed">
+          {paragraph}
+        </p>
+      ))}
+    </div>
+  </section>
+
+  <!-- Service areas -->
+  <section class="py-[var(--space-section-md)] bg-background border-t border-border">
+    <div class="mx-auto max-w-6xl px-6 flex flex-col gap-8">
+      <div class="flex flex-col items-center gap-4 text-center" data-reveal>
+        <Badge variant="brand" pill>{areasLabel}</Badge>
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {areas.map((area, i) => (
+          <Card hover padding="lg" class="flex flex-col items-center text-center gap-4" data-reveal data-reveal-delay={i % 3 || undefined}>
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-500/20 to-brand-500/5 flex items-center justify-center text-brand-500 shrink-0">
+              <Icon name={area.icon} size="lg" />
+            </div>
+            <h3 class="font-display text-lg font-semibold text-brand-500">{area.title}</h3>
+            <p class="text-sm font-bold text-foreground">{area.tagline}</p>
+            <p class="text-sm text-foreground-muted leading-relaxed">{area.description}</p>
+            <Button href={area.detailHref} size="sm" class="mt-auto">
+              {learnMoreLabel}
+            </Button>
+          </Card>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="relative z-10 py-[var(--space-section-md)] bg-background-secondary border-t border-border">
+    <!-- Mobile: flat section, no card -->
+    <div class="glitch:hidden mx-auto max-w-2xl px-6 text-center" data-reveal>
+      <Badge variant="brand" pill class="mb-6">{cta.badge}</Badge>
+      <h2 class="font-display text-4xl font-bold text-foreground mb-4 text-balance">
+        {cta.heading}
+      </h2>
+      <p class="text-lg text-foreground-muted mb-8 text-balance">
+        {cta.description}
+      </p>
+      <Button size="lg" href={contactUrl} class="cta-btn-brand">
+        {cta.button}
+        <Icon name="arrow-right" size="sm" />
+      </Button>
+    </div>
+
+    <!-- Desktop: contained LetterGlitch band with glass card -->
+    <LetterGlitchBand>
+      <h2 class="font-display text-4xl font-bold text-foreground mb-4 text-balance">
+        {cta.heading}
+      </h2>
+      <p class="text-lg text-foreground-muted mb-8 text-balance">
+        {cta.description}
+      </p>
+      <Button size="lg" href={contactUrl} class="hero-btn-brand">
+        {cta.button}
+        <Icon name="arrow-right" size="sm" />
+      </Button>
+    </LetterGlitchBand>
+  </section>
+</PageLayout>
