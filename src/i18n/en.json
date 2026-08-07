@@ -2183,26 +2183,178 @@
         }
       },
       "managedServices": {
-        "meta": { "title": "Managed Services — Cipher Zero", "description": "24/7 monitoring and a real helpdesk your team can call, so IT problems get fixed before they become downtime." },
-        "hero": { "badge": "What We Do", "titleLead": "IT that", "titleHighlight": "just works", "description": "Day-to-day IT management, monitoring, and a helpdesk that actually answers — so small problems get fixed before they cost you an afternoon." },
-        "content": {
-          "badge": "Managed Services",
-          "heading": "IT that just works",
+        "meta": { "title": "Managed Services — Cipher Zero", "description": "24/7 monitoring, help desk, device management, and more — managed IT services built around how your business actually runs." },
+        "hero": { "badge": "What We Do", "titleLead": "Modern IT support,", "titleHighlight": "minus the headaches", "description": "We take IT off your worry list. Our team becomes an extension of yours — handling the day-to-day complexity so your people can focus on what actually moves the business forward." },
+        "overview": {
+          "heading": "Managed services for the real world",
           "paragraphs": [
-            "Most businesses don't need a full IT department — they need someone who picks up the phone. Cipher Zero manages your devices, users, and day-to-day IT so small problems get fixed before they cost you an afternoon.",
-            "We monitor your systems around the clock, patch and update quietly in the background, and give your team a real helpdesk to call when something's wrong — not a ticket that disappears into a queue."
+            "Most businesses don't need a full IT department — they need a team that acts like one. We don't do siloed support: our end-to-end approach covers infrastructure, applications, upgrades, and operations, all tuned to how your business actually runs, whether you're in healthcare, finance, education, manufacturing, or beyond.",
+            "You'll work with people who understand more than just systems — they get how your business runs. Here's what we offer:"
+          ]
+        },
+        "areasLabel": "Our managed services",
+        "learnMoreLabel": "Find out More",
+        "areas": [
+          {
+            "id": "24x7-msp",
+            "icon": "activity",
+            "title": "24x7 Managed Services (MSP)",
+            "tagline": "Always on. Always ready.",
+            "description": "Around-the-clock monitoring, maintenance, and support, because IT problems don't punch out at 5 PM. We keep your infrastructure stable, secure, and performing at its best, day or night.",
+            "detailHref": "/what-we-do/managed-services/24x7-msp"
+          },
+          {
+            "id": "long-term-care-it",
+            "icon": "heart-handshake",
+            "title": "Long-Term Care IT Services",
+            "tagline": "Healthcare IT that actually cares.",
+            "description": "We support skilled nursing, senior living, and post-acute facilities with reliable, regulation-ready technology. From EHR performance to secure Wi-Fi, we help keep clinicians connected and residents protected.",
+            "detailHref": "/what-we-do/managed-services/long-term-care-it"
+          },
+          {
+            "id": "ibm-power-systems",
+            "icon": "server",
+            "title": "IBM Power Systems Management",
+            "tagline": "Run your IBM i, AIX, or Power workloads with confidence.",
+            "description": "Whether you're running mission-critical apps on-prem or in the cloud, we manage and monitor your IBM Power Systems to optimize performance, uptime, and long-term viability — without overburdening your internal team.",
+            "detailHref": "/what-we-do/managed-services/ibm-power-systems"
+          },
+          {
+            "id": "help-desk",
+            "icon": "headset",
+            "title": "Help Desk Services",
+            "tagline": "Real help, from real humans.",
+            "description": "Fast, friendly support your team can rely on. From password resets to complex technical troubleshooting, our help desk is built to resolve issues quickly — without the long hold times.",
+            "detailHref": "/what-we-do/managed-services/help-desk"
+          },
+          {
+            "id": "erp-managed-services",
+            "icon": "package-check",
+            "title": "ERP Managed Services",
+            "tagline": "Keep your ERP stable, secure, and aligned with your business.",
+            "description": "We manage your ERP systems — whether legacy or modern — to keep operations smooth, compliant, and cost-efficient. Need to adapt your ERP to new workflows? We've got you covered.",
+            "detailHref": "/what-we-do/erp-support"
+          },
+          {
+            "id": "daas",
+            "icon": "laptop",
+            "title": "Device as a Service (DaaS)",
+            "tagline": "The right tech, refreshed regularly.",
+            "description": "Simplify endpoint management with predictable monthly costs, proactive support, and regular tech refreshes. We handle the logistics — procurement, deployment, lifecycle management — so your team stays focused.",
+            "detailHref": "/what-we-do/managed-services/daas"
+          }
+        ],
+        "cta": { "badge": "Get started", "heading": "Looking for something custom?", "description": "Let us build a managed services plan that fits your business, not a generic package. Tell us where things stand today and we'll take it from there.", "button": "Talk to our helpdesk" }
+      },
+      "managedServices24x7Msp": {
+        "meta": { "title": "24x7 Managed Services (MSP) — Cipher Zero", "description": "Around-the-clock monitoring, maintenance, and support that keeps your infrastructure stable, secure, and performing, day or night." },
+        "hero": { "badge": "Managed Services", "titleLead": "Always on.", "titleHighlight": "Always ready.", "description": "IT problems don't punch out at 5 PM, and neither do we. Round-the-clock monitoring and support keep your infrastructure stable, secure, and performing at its best." },
+        "content": {
+          "badge": "24x7 MSP",
+          "heading": "Always on. Always ready.",
+          "paragraphs": [
+            "Downtime doesn't wait for business hours, and neither should your IT support. Our 24x7 Managed Services keep a constant eye on your systems, catching problems before they turn into outages.",
+            "From servers to networks to cloud workloads, we monitor, maintain, and respond around the clock, so your team can focus on the business instead of watching dashboards."
           ],
           "included": [
             { "lead": "24/7 monitoring & alerting", "text": "systems watched around the clock, issues flagged before they become outages." },
-            { "lead": "Live helpdesk support", "text": "a real person on the phone or email, not a chatbot loop." },
-            { "lead": "Device & user management", "text": "onboarding, offboarding, and everything in between, handled for you." },
-            { "lead": "Patch & update management", "text": "security patches and software updates applied on a schedule, not forgotten." },
-            { "lead": "Vendor coordination", "text": "we deal with your software and hardware vendors so you don't have to." },
-            { "lead": "Documented systems", "text": "a clear record of your IT environment — no tribal knowledge, no single point of failure." }
+            { "lead": "Proactive maintenance", "text": "patches, updates, and tuning handled on a schedule, not reactively." },
+            { "lead": "Rapid incident response", "text": "a real team ready to respond the moment something looks wrong." },
+            { "lead": "Performance monitoring", "text": "keeping infrastructure running at its best, not just running." },
+            { "lead": "Security monitoring", "text": "continuous oversight to catch threats early, day or night." },
+            { "lead": "Clear reporting", "text": "visibility into what's being monitored and what's been handled." }
           ],
           "ctaLabel": "Talk to our helpdesk"
         },
-        "cta": { "badge": "Get started", "heading": "Ready for a helpdesk that actually answers?", "description": "Tell us where things stand today. We reply within one business day.", "button": "Talk to our helpdesk" }
+        "cta": { "badge": "Get started", "heading": "Ready for IT that's always on?", "description": "Tell us what you're running today — we'll show you what round-the-clock coverage looks like for your business.", "button": "Talk to our helpdesk" }
+      },
+      "managedServicesLongTermCareIT": {
+        "meta": { "title": "Long-Term Care IT Services — Cipher Zero", "description": "Reliable, regulation-ready IT support for skilled nursing, senior living, and post-acute care facilities." },
+        "hero": { "badge": "Managed Services", "titleLead": "Healthcare IT that", "titleHighlight": "actually cares", "description": "Skilled nursing, senior living, and post-acute facilities run on technology that has to work, and has to be compliant. We keep it that way." },
+        "content": {
+          "badge": "Long-Term Care IT",
+          "heading": "Healthcare IT that actually cares",
+          "paragraphs": [
+            "Long-term care facilities run on more than good intentions — they run on EHR systems, secure Wi-Fi, and technology that has to work every single shift. We support skilled nursing, senior living, and post-acute care facilities with reliable, regulation-ready IT.",
+            "From keeping clinicians connected to keeping resident data protected, we understand the operational and compliance pressure long-term care facilities carry, and build IT support around it."
+          ],
+          "included": [
+            { "lead": "EHR performance support", "text": "keeping the systems your clinicians depend on fast and reliable." },
+            { "lead": "Secure Wi-Fi coverage", "text": "connectivity that reaches every unit, without compromising security." },
+            { "lead": "Compliance-ready systems", "text": "IT practices built around the regulatory requirements your facility carries." },
+            { "lead": "24/7 monitoring & support", "text": "coverage that doesn't stop when a shift changes." },
+            { "lead": "Resident data protection", "text": "safeguarding sensitive health information as a baseline, not an afterthought." },
+            { "lead": "Vendor coordination", "text": "we deal with your clinical and IT vendors so your staff doesn't have to." }
+          ],
+          "ctaLabel": "Talk to our helpdesk"
+        },
+        "cta": { "badge": "Get started", "heading": "Ready for IT built for long-term care?", "description": "Tell us about your facility and what you're running today — we'll show you what regulation-ready IT support looks like.", "button": "Talk to our helpdesk" }
+      },
+      "managedServicesIbmPowerSystems": {
+        "meta": { "title": "IBM Power Systems Management — Cipher Zero", "description": "Managed support for IBM i, AIX, and Power workloads, on-prem or in the cloud." },
+        "hero": { "badge": "Managed Services", "titleLead": "Power workloads,", "titleHighlight": "managed with confidence", "description": "Whether you're running mission-critical applications on-prem or in the cloud, we manage and monitor your IBM Power Systems so they keep performing without overburdening your internal team." },
+        "content": {
+          "badge": "IBM Power Systems",
+          "heading": "Run your IBM i, AIX, or Power workloads with confidence",
+          "paragraphs": [
+            "IBM Power Systems often run the applications a business can least afford to have go down. We manage and monitor IBM i, AIX, and Power workloads to keep them performing, secure, and viable long-term.",
+            "Whether your systems live on-prem or in the cloud, we handle the specialized care they need, without adding headcount or expertise your internal team doesn't have time to build."
+          ],
+          "included": [
+            { "lead": "Performance monitoring", "text": "keeping Power workloads running at the level your business depends on." },
+            { "lead": "Uptime management", "text": "proactive care aimed at keeping mission-critical systems available." },
+            { "lead": "Security patching", "text": "IBM i and AIX systems kept current against known vulnerabilities." },
+            { "lead": "Capacity planning", "text": "making sure your Power environment scales with your business, not against it." },
+            { "lead": "On-prem or cloud support", "text": "managed the same way whether your workloads live in your server room or the cloud." },
+            { "lead": "Long-term viability planning", "text": "keeping aging systems supportable instead of becoming a liability." }
+          ],
+          "ctaLabel": "Talk to our helpdesk"
+        },
+        "cta": { "badge": "Get started", "heading": "Running IBM Power Systems today?", "description": "Tell us what you're running and how it's managed today — we'll show you what expert-managed Power Systems support looks like.", "button": "Talk to our helpdesk" }
+      },
+      "managedServicesHelpDesk": {
+        "meta": { "title": "Help Desk Services — Cipher Zero", "description": "Fast, friendly help desk support your team can actually reach, without the long hold times." },
+        "hero": { "badge": "Managed Services", "titleLead": "Real help,", "titleHighlight": "from real humans", "description": "From password resets to complex troubleshooting, our help desk is built to resolve issues quickly, not to keep you on hold." },
+        "content": {
+          "badge": "Help Desk",
+          "heading": "Real help, from real humans",
+          "paragraphs": [
+            "Nothing kills productivity like being stuck on hold for a problem that should take five minutes to fix. Our help desk gives your team fast, friendly support they can actually reach.",
+            "From password resets to complex technical troubleshooting, we're built to resolve issues quickly, not route you through a phone tree."
+          ],
+          "included": [
+            { "lead": "Live support", "text": "a real person on the phone or email, not a chatbot loop." },
+            { "lead": "Fast resolution times", "text": "issues resolved quickly, not left open in a queue." },
+            { "lead": "Multi-channel access", "text": "phone, email, or ticket, whichever works for your team." },
+            { "lead": "Escalation handling", "text": "complex issues routed to the right expertise without the runaround." },
+            { "lead": "User onboarding & offboarding", "text": "account setup and teardown handled as part of everyday support." },
+            { "lead": "Clear ticket tracking", "text": "visibility into what's open, what's resolved, and what's next." }
+          ],
+          "ctaLabel": "Talk to our helpdesk"
+        },
+        "cta": { "badge": "Get started", "heading": "Tired of long hold times?", "description": "Tell us what your current support setup looks like — we'll show you what a help desk that actually answers looks like.", "button": "Talk to our helpdesk" }
+      },
+      "managedServicesDaas": {
+        "meta": { "title": "Device as a Service (DaaS) — Cipher Zero", "description": "Predictable device costs, proactive support, and regular refreshes, without the procurement headache." },
+        "hero": { "badge": "Managed Services", "titleLead": "The right tech,", "titleHighlight": "refreshed regularly", "description": "Predictable monthly costs, proactive support, and regular tech refreshes. We handle the logistics so your team stays focused on the business." },
+        "content": {
+          "badge": "Device as a Service",
+          "heading": "The right tech, refreshed regularly",
+          "paragraphs": [
+            "Buying, tracking, and eventually replacing every laptop and desktop in your business is its own part-time job. Device as a Service simplifies endpoint management with predictable monthly costs and proactive support.",
+            "We handle the logistics — procurement, deployment, lifecycle management — so your team gets reliable hardware without the spreadsheet of aging warranties."
+          ],
+          "included": [
+            { "lead": "Predictable monthly costs", "text": "device costs budgeted as a subscription, not a surprise capital expense." },
+            { "lead": "Procurement handled for you", "text": "we source and provision the hardware your team needs." },
+            { "lead": "Regular tech refreshes", "text": "devices replaced on a schedule, before they become a liability." },
+            { "lead": "Proactive support", "text": "issues caught and handled before they slow your team down." },
+            { "lead": "Deployment & setup", "text": "new devices arrive ready to work, not ready to be configured." },
+            { "lead": "Lifecycle management", "text": "tracking, maintenance, and retirement handled end to end." }
+          ],
+          "ctaLabel": "Talk to our helpdesk"
+        },
+        "cta": { "badge": "Get started", "heading": "Ready to simplify device management?", "description": "Tell us how many devices you're managing today — we'll show you what predictable, hands-off device management looks like.", "button": "Talk to our helpdesk" }
       },
       "infrastructureNetworking": {
         "meta": { "title": "Infrastructure and Networking — Cipher Zero", "description": "Network design, hardware, and vendor-neutral advice for the infrastructure your business runs on." },
